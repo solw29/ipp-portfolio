@@ -1,0 +1,15 @@
+method,metric,n_seeds,mean,sample_sd
+Complete Data,recall_at_calibrated_fpr_1pct,5,0.50696700,0.03190356
+Complete Data,far,5,0.00997708,0.00148614
+Linear Interpolation,mae,5,0.55561461,0.00046119
+Linear Interpolation,recall_at_calibrated_fpr_1pct,5,0.41530163,0.01983318
+Linear Interpolation,far,5,0.01026208,0.00130951
+Pretrained BRITS,mae,5,0.38642633,0.00067109
+Pretrained BRITS,recall_at_calibrated_fpr_1pct,5,0.50059762,0.03113610
+Pretrained BRITS,far,5,0.00914208,0.00141994
+Pair-control BRITS,mae,5,0.38608596,0.00035420
+Pair-control BRITS,recall_at_calibrated_fpr_1pct,5,0.49718862,0.03163019
+Pair-control BRITS,far,5,0.00909833,0.00132750
+Proposed BRITS,mae,5,0.34534910,0.00198324
+Proposed BRITS,recall_at_calibrated_fpr_1pct,5,0.51264950,0.03283690
+Proposed BRITS,far,5,0.00938292,0.00097913

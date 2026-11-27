@@ -129,3 +129,5 @@ html[data-theme=light] .syntax-value{color:#246876}
 @media(max-width:639px){.scopion-evaluation .table-scroll table{min-width:0;table-layout:fixed}.scopion-evaluation .table-scroll th,.scopion-evaluation .table-scroll td{padding:12px 6px;font-size:11px;white-space:normal;overflow-wrap:anywhere}.scopion-evaluation .table-scroll th:first-child{width:45%}.scopion-evaluation .table-scroll td{white-space:nowrap;text-align:right}}
 
 @media(max-width:639px){.scopion-flow{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:639px){.experiment-flow{grid-template-columns:minmax(0,1fr)}}

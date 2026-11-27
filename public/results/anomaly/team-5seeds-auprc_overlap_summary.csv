@@ -1,0 +1,14 @@
+method,target_overlap,n_seeds,auprc_mean,auprc_sample_sd
+Complete Data,,5,0.55092508,0.00778270
+Linear Interpolation,0.0,5,0.46170750,0.01691157
+Linear Interpolation,0.5,5,0.44140430,0.01362574
+Linear Interpolation,1.0,5,0.24992667,0.00410368
+Pretrained BRITS,0.0,5,0.55996592,0.00679908
+Pretrained BRITS,0.5,5,0.41852552,0.00543912
+Pretrained BRITS,1.0,5,0.22088787,0.00226444
+Pair-control BRITS,0.0,5,0.55929942,0.00689933
+Pair-control BRITS,0.5,5,0.41682682,0.00554677
+Pair-control BRITS,1.0,5,0.22085698,0.00220987
+Proposed BRITS,0.0,5,0.56112722,0.01073495
+Proposed BRITS,0.5,5,0.46366745,0.00884222
+Proposed BRITS,1.0,5,0.26522038,0.00543482

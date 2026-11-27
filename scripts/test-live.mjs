@@ -95,6 +95,11 @@ try {
     }
     assert.equal(await page.locator('.card-adhd-planner img').count(),0,'Planner uses a labelled flow, never another project screenshot');
     assert.equal(await page.locator('.card-teamsync-ai img').getAttribute('src'),'./media/teamsync-dashboard.png');
+    const anomaly=page.locator('.card-anomaly-detection');
+    assert.equal(await anomaly.locator('img').getAttribute('src'),'./results/anomaly/auprc-overlap-5seeds.png');
+    for(const value of ['11.24%','10.55%','팀 TensorFlow 5개 seed 최종 평가 완료'])assert((await anomaly.innerText()).includes(value));
+    assert(!(await anomaly.innerText()).includes('PyTorch'));
+    assert.equal(await anomaly.locator('a[download]').getAttribute('href'),'./results/anomaly/team-tensorflow-5seeds-summary.zip');
   });
   await check('Cursor on heading, description, navigation, skill and project', async () => {
     await page.mouse.move(700, 180); await visible();
@@ -175,7 +180,20 @@ try {
         assert((await page.locator('.engineering-notes').innerText()).includes('409'));
         assert.equal(await page.locator('.project-links a').count(),2);
       }
-      if (slug === 'anomaly-detection') assert((await page.locator('table').first().innerText()).includes('0.5861 ± 0.0023'));
+      if (slug === 'anomaly-detection') {
+        const table=await page.locator('.experiment-evidence table').first().innerText();
+        for(const value of ['0.4168 ± 0.0055','0.4637 ± 0.0088','0.3453 ± 0.0020','0.5126 ± 0.0328','0.0094 ± 0.0010'])assert(table.includes(value),`Missing final team metric: ${value}`);
+        const result=await page.locator('#results').innerText();
+        assert(!result.includes('0.5861'));assert(!result.includes('16.6%'));
+        assert(result.includes('17개'));assert(result.includes('3개'));assert(result.includes('0.91%에서 0.94%'));
+        assert((await page.locator('#role').innerText()).includes('PyTorch'));
+        assert((await page.locator('.project-meta').innerText()).includes('팀 TensorFlow 5개 seed 최종 평가 완료'));
+        for(const file of ['auprc-overlap-5seeds.png','fault-recall-delta-5seeds.png']){
+          const image=page.locator(`.experiment-evidence img[src$="${file}"]`);await image.scrollIntoViewIfNeeded();
+          assert(await image.evaluate(async el=>{await el.decode();return el.naturalWidth===1440}));
+        }
+        assert((await page.locator('.evidence-downloads a').first().getAttribute('href')).endsWith('team-tensorflow-5seeds-summary.zip'));
+      }
       for (const image of await page.locator('.visual-gallery img').all()) {
         await image.scrollIntoViewIfNeeded();
         assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0; }));

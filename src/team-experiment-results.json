@@ -1,0 +1,385 @@
+{
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "missingRate": 0.2,
+  "overlap": [
+    {
+      "method": "Complete Data",
+      "target_overlap": "",
+      "n_seeds": "5",
+      "auprc_mean": "0.55092508",
+      "auprc_sample_sd": "0.00778270"
+    },
+    {
+      "method": "Linear Interpolation",
+      "target_overlap": "0.0",
+      "n_seeds": "5",
+      "auprc_mean": "0.46170750",
+      "auprc_sample_sd": "0.01691157"
+    },
+    {
+      "method": "Linear Interpolation",
+      "target_overlap": "0.5",
+      "n_seeds": "5",
+      "auprc_mean": "0.44140430",
+      "auprc_sample_sd": "0.01362574"
+    },
+    {
+      "method": "Linear Interpolation",
+      "target_overlap": "1.0",
+      "n_seeds": "5",
+      "auprc_mean": "0.24992667",
+      "auprc_sample_sd": "0.00410368"
+    },
+    {
+      "method": "Pretrained BRITS",
+      "target_overlap": "0.0",
+      "n_seeds": "5",
+      "auprc_mean": "0.55996592",
+      "auprc_sample_sd": "0.00679908"
+    },
+    {
+      "method": "Pretrained BRITS",
+      "target_overlap": "0.5",
+      "n_seeds": "5",
+      "auprc_mean": "0.41852552",
+      "auprc_sample_sd": "0.00543912"
+    },
+    {
+      "method": "Pretrained BRITS",
+      "target_overlap": "1.0",
+      "n_seeds": "5",
+      "auprc_mean": "0.22088787",
+      "auprc_sample_sd": "0.00226444"
+    },
+    {
+      "method": "Pair-control BRITS",
+      "target_overlap": "0.0",
+      "n_seeds": "5",
+      "auprc_mean": "0.55929942",
+      "auprc_sample_sd": "0.00689933"
+    },
+    {
+      "method": "Pair-control BRITS",
+      "target_overlap": "0.5",
+      "n_seeds": "5",
+      "auprc_mean": "0.41682682",
+      "auprc_sample_sd": "0.00554677"
+    },
+    {
+      "method": "Pair-control BRITS",
+      "target_overlap": "1.0",
+      "n_seeds": "5",
+      "auprc_mean": "0.22085698",
+      "auprc_sample_sd": "0.00220987"
+    },
+    {
+      "method": "Proposed BRITS",
+      "target_overlap": "0.0",
+      "n_seeds": "5",
+      "auprc_mean": "0.56112722",
+      "auprc_sample_sd": "0.01073495"
+    },
+    {
+      "method": "Proposed BRITS",
+      "target_overlap": "0.5",
+      "n_seeds": "5",
+      "auprc_mean": "0.46366745",
+      "auprc_sample_sd": "0.00884222"
+    },
+    {
+      "method": "Proposed BRITS",
+      "target_overlap": "1.0",
+      "n_seeds": "5",
+      "auprc_mean": "0.26522038",
+      "auprc_sample_sd": "0.00543482"
+    }
+  ],
+  "overall": [
+    {
+      "method": "Complete Data",
+      "metric": "recall_at_calibrated_fpr_1pct",
+      "n_seeds": "5",
+      "mean": "0.50696700",
+      "sample_sd": "0.03190356"
+    },
+    {
+      "method": "Complete Data",
+      "metric": "far",
+      "n_seeds": "5",
+      "mean": "0.00997708",
+      "sample_sd": "0.00148614"
+    },
+    {
+      "method": "Linear Interpolation",
+      "metric": "mae",
+      "n_seeds": "5",
+      "mean": "0.55561461",
+      "sample_sd": "0.00046119"
+    },
+    {
+      "method": "Linear Interpolation",
+      "metric": "recall_at_calibrated_fpr_1pct",
+      "n_seeds": "5",
+      "mean": "0.41530163",
+      "sample_sd": "0.01983318"
+    },
+    {
+      "method": "Linear Interpolation",
+      "metric": "far",
+      "n_seeds": "5",
+      "mean": "0.01026208",
+      "sample_sd": "0.00130951"
+    },
+    {
+      "method": "Pretrained BRITS",
+      "metric": "mae",
+      "n_seeds": "5",
+      "mean": "0.38642633",
+      "sample_sd": "0.00067109"
+    },
+    {
+      "method": "Pretrained BRITS",
+      "metric": "recall_at_calibrated_fpr_1pct",
+      "n_seeds": "5",
+      "mean": "0.50059762",
+      "sample_sd": "0.03113610"
+    },
+    {
+      "method": "Pretrained BRITS",
+      "metric": "far",
+      "n_seeds": "5",
+      "mean": "0.00914208",
+      "sample_sd": "0.00141994"
+    },
+    {
+      "method": "Pair-control BRITS",
+      "metric": "mae",
+      "n_seeds": "5",
+      "mean": "0.38608596",
+      "sample_sd": "0.00035420"
+    },
+    {
+      "method": "Pair-control BRITS",
+      "metric": "recall_at_calibrated_fpr_1pct",
+      "n_seeds": "5",
+      "mean": "0.49718862",
+      "sample_sd": "0.03163019"
+    },
+    {
+      "method": "Pair-control BRITS",
+      "metric": "far",
+      "n_seeds": "5",
+      "mean": "0.00909833",
+      "sample_sd": "0.00132750"
+    },
+    {
+      "method": "Proposed BRITS",
+      "metric": "mae",
+      "n_seeds": "5",
+      "mean": "0.34534910",
+      "sample_sd": "0.00198324"
+    },
+    {
+      "method": "Proposed BRITS",
+      "metric": "recall_at_calibrated_fpr_1pct",
+      "n_seeds": "5",
+      "mean": "0.51264950",
+      "sample_sd": "0.03283690"
+    },
+    {
+      "method": "Proposed BRITS",
+      "metric": "far",
+      "n_seeds": "5",
+      "mean": "0.00938292",
+      "sample_sd": "0.00097913"
+    }
+  ],
+  "faults": [
+    {
+      "fault": "1",
+      "n_seeds": "5",
+      "pair_control_mean": "0.98913500",
+      "pair_control_sample_sd": "0.00147964",
+      "proposed_mean": "0.95318000",
+      "proposed_sample_sd": "0.02068145",
+      "proposed_minus_pair_control": "-0.03595500"
+    },
+    {
+      "fault": "2",
+      "n_seeds": "5",
+      "pair_control_mean": "0.94587250",
+      "pair_control_sample_sd": "0.04401117",
+      "proposed_mean": "0.94947250",
+      "proposed_sample_sd": "0.03951656",
+      "proposed_minus_pair_control": "0.00360000"
+    },
+    {
+      "fault": "3",
+      "n_seeds": "5",
+      "pair_control_mean": "0.01001000",
+      "pair_control_sample_sd": "0.00088284",
+      "proposed_mean": "0.01144250",
+      "proposed_sample_sd": "0.00172225",
+      "proposed_minus_pair_control": "0.00143250"
+    },
+    {
+      "fault": "4",
+      "n_seeds": "5",
+      "pair_control_mean": "0.39508250",
+      "pair_control_sample_sd": "0.23728105",
+      "proposed_mean": "0.42538500",
+      "proposed_sample_sd": "0.24746665",
+      "proposed_minus_pair_control": "0.03030250"
+    },
+    {
+      "fault": "5",
+      "n_seeds": "5",
+      "pair_control_mean": "0.51029000",
+      "pair_control_sample_sd": "0.09127997",
+      "proposed_mean": "0.55699250",
+      "proposed_sample_sd": "0.12679337",
+      "proposed_minus_pair_control": "0.04670250"
+    },
+    {
+      "fault": "6",
+      "n_seeds": "5",
+      "pair_control_mean": "0.96352500",
+      "pair_control_sample_sd": "0.02649090",
+      "proposed_mean": "0.97016500",
+      "proposed_sample_sd": "0.02240181",
+      "proposed_minus_pair_control": "0.00664000"
+    },
+    {
+      "fault": "7",
+      "n_seeds": "5",
+      "pair_control_mean": "0.45834500",
+      "pair_control_sample_sd": "0.31801845",
+      "proposed_mean": "0.51093250",
+      "proposed_sample_sd": "0.30955048",
+      "proposed_minus_pair_control": "0.05258750"
+    },
+    {
+      "fault": "8",
+      "n_seeds": "5",
+      "pair_control_mean": "0.69362750",
+      "pair_control_sample_sd": "0.06422889",
+      "proposed_mean": "0.72183750",
+      "proposed_sample_sd": "0.06678711",
+      "proposed_minus_pair_control": "0.02821000"
+    },
+    {
+      "fault": "9",
+      "n_seeds": "5",
+      "pair_control_mean": "0.01160250",
+      "pair_control_sample_sd": "0.00218324",
+      "proposed_mean": "0.01263000",
+      "proposed_sample_sd": "0.00225466",
+      "proposed_minus_pair_control": "0.00102750"
+    },
+    {
+      "fault": "10",
+      "n_seeds": "5",
+      "pair_control_mean": "0.45793000",
+      "pair_control_sample_sd": "0.03542610",
+      "proposed_mean": "0.50419000",
+      "proposed_sample_sd": "0.02426370",
+      "proposed_minus_pair_control": "0.04626000"
+    },
+    {
+      "fault": "11",
+      "n_seeds": "5",
+      "pair_control_mean": "0.47806250",
+      "pair_control_sample_sd": "0.01929883",
+      "proposed_mean": "0.47727500",
+      "proposed_sample_sd": "0.01618762",
+      "proposed_minus_pair_control": "-0.00078750"
+    },
+    {
+      "fault": "12",
+      "n_seeds": "5",
+      "pair_control_mean": "0.62968500",
+      "pair_control_sample_sd": "0.07426044",
+      "proposed_mean": "0.67429750",
+      "proposed_sample_sd": "0.04825744",
+      "proposed_minus_pair_control": "0.04461250"
+    },
+    {
+      "fault": "13",
+      "n_seeds": "5",
+      "pair_control_mean": "0.76948750",
+      "pair_control_sample_sd": "0.03013881",
+      "proposed_mean": "0.78802000",
+      "proposed_sample_sd": "0.02733117",
+      "proposed_minus_pair_control": "0.01853250"
+    },
+    {
+      "fault": "14",
+      "n_seeds": "5",
+      "pair_control_mean": "0.53043750",
+      "pair_control_sample_sd": "0.23214461",
+      "proposed_mean": "0.52106250",
+      "proposed_sample_sd": "0.22989176",
+      "proposed_minus_pair_control": "-0.00937500"
+    },
+    {
+      "fault": "15",
+      "n_seeds": "5",
+      "pair_control_mean": "0.00987000",
+      "pair_control_sample_sd": "0.00095503",
+      "proposed_mean": "0.01041500",
+      "proposed_sample_sd": "0.00081789",
+      "proposed_minus_pair_control": "0.00054500"
+    },
+    {
+      "fault": "16",
+      "n_seeds": "5",
+      "pair_control_mean": "0.25211750",
+      "pair_control_sample_sd": "0.05049070",
+      "proposed_mean": "0.26242750",
+      "proposed_sample_sd": "0.05772010",
+      "proposed_minus_pair_control": "0.01031000"
+    },
+    {
+      "fault": "17",
+      "n_seeds": "5",
+      "pair_control_mean": "0.54873500",
+      "pair_control_sample_sd": "0.04590712",
+      "proposed_mean": "0.57207000",
+      "proposed_sample_sd": "0.04761385",
+      "proposed_minus_pair_control": "0.02333500"
+    },
+    {
+      "fault": "18",
+      "n_seeds": "5",
+      "pair_control_mean": "0.80434000",
+      "pair_control_sample_sd": "0.03011612",
+      "proposed_mean": "0.81705250",
+      "proposed_sample_sd": "0.03249915",
+      "proposed_minus_pair_control": "0.01271250"
+    },
+    {
+      "fault": "19",
+      "n_seeds": "5",
+      "pair_control_mean": "0.07125500",
+      "pair_control_sample_sd": "0.01168590",
+      "proposed_mean": "0.08264750",
+      "proposed_sample_sd": "0.01692090",
+      "proposed_minus_pair_control": "0.01139250"
+    },
+    {
+      "fault": "20",
+      "n_seeds": "5",
+      "pair_control_mean": "0.41436250",
+      "pair_control_sample_sd": "0.04663001",
+      "proposed_mean": "0.43149500",
+      "proposed_sample_sd": "0.04229064",
+      "proposed_minus_pair_control": "0.01713250"
+    }
+  ]
+}

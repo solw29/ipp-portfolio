@@ -1,17 +1,33 @@
 import {scopionMaterials} from './scopion-evidence';
 import {allProjects, type Project} from './data';
 import {escapeHtml as e} from './ui';
-import results from './experiment-results.json';
+import results from './team-experiment-results.json';
 
 export function experimentEvidence(base: string) {
- const rows = results.synthetic;
- const pair = rows.find(r=>r.method==='Pair-control' && r.overlap==='0.5')!;
- const proposed = rows.find(r=>r.method==='Proposed' && r.overlap==='0.5')!;
- const pairTep = results.tep.find(r=>r.method==='Pair-control')!;
- const proposedTep = results.tep.find(r=>r.method==='Proposed')!;
- const n=(v:string)=>Number(v).toFixed(4);
- const range=(row:Record<string,string>,metric:string)=>`${n(row[`${metric}_mean`])} ± ${n(row[`${metric}_std`])}`;
- return `<div class="experiment-evidence" id="experiment-results"><div class="evidence-heading"><span class="eyebrow">PERSONAL PYTORCH EXPERIMENT · 3 SEEDS</span><h3>AUPRC 개선을 확인한 개인 실험</h3><p>결측률 20% · 합성 이상–결측 중첩률 50% · seeds 11, 22, 33<br>비교 대상: 이상 보존 손실을 추가하지 않은 Pair-control</p></div><figure class="result-figure"><a href="${base}results/anomaly/auprc-overlap-3seeds.svg" download><img src="${base}results/anomaly/auprc-overlap-3seeds.svg" alt="개인 PyTorch 실험, 3 seeds. 중첩률 0·50·100%별 Pair-control과 Proposed AUPRC 비교. 오차 막대는 표본 표준편차입니다." loading="lazy" width="900" height="550"></a><figcaption>개인 PyTorch 실험, 3 seeds · 평균 ± 표본 표준편차. 그래프를 선택하면 SVG를 내려받습니다. 팀 TensorFlow 결과는 포함하지 않았습니다.</figcaption></figure><div class="table-scroll" tabindex="0" role="region" aria-label="개인 실험 성능 비교표"><table><caption>중첩률 50% 합성 이상 성능 및 TEP 20개 fault 평균 Recall</caption><thead><tr><th scope="col">지표</th><th scope="col">Pair-control</th><th scope="col">Proposed</th></tr></thead><tbody><tr><th scope="row">합성 이상 AUPRC ↑</th><td>${range(pair,'auprc')}</td><td><strong>${range(proposed,'auprc')}</strong></td></tr><tr><th scope="row">복원 MAE ↓</th><td>${range(pair,'mae')}</td><td>${range(proposed,'mae')}</td></tr><tr><th scope="row">실제 TEP fault 평균 Recall ↑</th><td>${range(pairTep,'recall')}</td><td>${range(proposedTep,'recall')}</td></tr></tbody></table></div><p class="evidence-note">AUPRC 절대 차이 +0.0836, 상대 향상 약 16.6%. 복원 MAE는 약 9.7% 감소했습니다. MAE는 제공된 CSV에서 중첩률별로 동일하게 기록된 값입니다.</p><p class="evidence-note">TEP Recall은 각 시드에서 20개 fault를 평균한 뒤 시드 간 평균과 표본 표준편차를 구했습니다. 개선 폭은 약 1.06%p이며 모든 fault에서 개선되지는 않았습니다. 임계값은 calibration 데이터의 명목 FPR 1% 기준이며 테스트 FPR 1%를 보장하지 않습니다.</p><details class="overlap-data"><summary>중첩률별 AUPRC 원자료 보기</summary><div class="table-scroll"><table><caption>평균 ± 표본 표준편차 · 3 seeds</caption><thead><tr><th scope="col">중첩률</th><th scope="col">Pair-control</th><th scope="col">Proposed</th></tr></thead><tbody>${['0.0','0.5','1.0'].map(o=>`<tr><th scope="row">${Number(o)*100}%</th><td>${range(rows.find(r=>r.method==='Pair-control'&&r.overlap===o)!,'auprc')}</td><td>${range(rows.find(r=>r.method==='Proposed'&&r.overlap===o)!,'auprc')}</td></tr>`).join('')}</tbody></table></div></details><div class="evidence-downloads"><a class="button" href="${base}results/anomaly/personal-pytorch-3seeds.zip" download>결과 CSV 전체 ZIP ↓</a><a class="text-link" href="${base}results/anomaly/synthetic_summary_3seeds.csv" download>합성 이상 요약 CSV ↓</a><a class="text-link" href="${base}results/anomaly/tep_fault_macro_summary_3seeds.csv" download>TEP 요약 CSV ↓</a></div><p class="repository-note">팀 저장소 비공개</p></div>`;
+ const overlap=(method:string,value:string)=>results.overlap.find(row=>row.method===method && row.target_overlap===value)!;
+ const overall=(method:string,metric:string)=>results.overall.find(row=>row.method===method && row.metric===metric)!;
+ const range=(mean:string,sd:string)=>`${Number(mean).toFixed(4)} ± ${Number(sd).toFixed(4)}`;
+ const metric=(method:string,key:string)=>{const row=overall(method,key);return range(row.mean,row.sample_sd)};
+ const pair=overlap('Pair-control BRITS','0.5'), proposed=overlap('Proposed BRITS','0.5');
+ const auprcGain=((Number(proposed.auprc_mean)/Number(pair.auprc_mean)-1)*100).toFixed(2);
+ const maeGain=((1-Number(overall('Proposed BRITS','mae').mean)/Number(overall('Pair-control BRITS','mae').mean))*100).toFixed(2);
+ const increased=results.faults.filter(row=>Number(row.proposed_minus_pair_control)>0).length;
+ const decreased=results.faults.filter(row=>Number(row.proposed_minus_pair_control)<0).length;
+ const figure=(file:string,alt:string,caption:string,height:number)=>`<figure class="result-figure"><a href="${base}results/anomaly/${file}" download><img src="${base}results/anomaly/${file}" alt="${e(alt)}" loading="lazy" width="1440" height="${height}"></a><figcaption>${e(caption)}</figcaption></figure>`;
+ return `<div class="experiment-evidence" id="experiment-results">
+ <div class="evidence-heading"><span class="eyebrow">TEAM TENSORFLOW EXPERIMENT · 5 SEEDS</span><h3>팀 TensorFlow 최종 실험 · 5개 seed</h3><p>TEP · xmeas 결측률 20% · seed ${results.seeds.join(', ')}. 표는 seed 간 평균 ± 표본 표준편차입니다. 개선율과 차이는 반올림 전 수치로 계산했습니다.<br>비교 대상: 이상 보존 손실을 추가하지 않은 Pair-control. 최종 탐지 평가는 별도로 학습한 TCN-B를 사용했습니다. 합성 이상 AUPRC는 각 seed 안에서 Spike·Step·Drift를 동일 가중 평균했습니다.</p></div>
+ ${figure('auprc-overlap-5seeds.png','팀 TensorFlow 5개 seed의 중첩률 0·50·100%별 Pair-control과 Proposed AUPRC 비교. 중첩률 50%에서 0.4168에서 0.4637로 증가했습니다.','팀 TensorFlow 최종 평가 5회 결과. 오차 막대는 seed 간 표본 표준편차입니다. 전체 xmeas 결측률은 20%로 유지했습니다.',876)}
+ <div class="table-scroll" tabindex="0" role="region" aria-label="팀 TensorFlow 최종 성능 비교표"><table><caption>팀 최종 평가 · 5개 seed의 평균 ± 표본 표준편차</caption><thead><tr><th scope="col">지표</th><th scope="col">Pair-control</th><th scope="col">Proposed</th></tr></thead><tbody>
+ <tr><th scope="row">합성 이상 AUPRC · 중첩률 50% ↑</th><td>${range(pair.auprc_mean,pair.auprc_sample_sd)}</td><td><strong>${range(proposed.auprc_mean,proposed.auprc_sample_sd)}</strong></td></tr>
+ <tr><th scope="row">정상 결측 복원 MAE ↓</th><td>${metric('Pair-control BRITS','mae')}</td><td>${metric('Proposed BRITS','mae')}</td></tr>
+ <tr><th scope="row">TEP 20개 fault 평균 Recall@calibration FPR 1% ↑</th><td>${metric('Pair-control BRITS','recall_at_calibrated_fpr_1pct')}</td><td>${metric('Proposed BRITS','recall_at_calibrated_fpr_1pct')}</td></tr>
+ <tr><th scope="row">정상 Test FAR ↓</th><td>${metric('Pair-control BRITS','far')}</td><td>${metric('Proposed BRITS','far')}</td></tr>
+ </tbody></table></div>
+ <p class="evidence-note">중첩률 50%에서 AUPRC가 ${auprcGain}% 높아지고 정상 복원 MAE가 ${maeGain}% 줄었습니다. MAE, 중첩률 50% AUPRC, 평균 fault Recall 모두 다섯 seed에서 같은 방향으로 개선됐습니다. 정상 Test FAR은 평균 0.91%에서 0.94%로 증가했습니다. AUPRC·MAE 개선율은 Pair-control 대비 상대 변화입니다.</p>
+ <h3>TEP 고장별 Recall 변화</h3><p>고장 유형을 나눠 비교하면 20개 중 ${increased}개에서 평균 Recall이 증가하고 ${decreased}개에서 감소했습니다. Recall의 방법별 임계값은 정상 Calibration 데이터에서 FPR 1%를 기준으로 보정했고, Test FAR은 별도의 정상 Test 데이터에서 측정했습니다. 테스트 오경보율이 정확히 1%라는 의미는 아닙니다.</p>
+ ${figure('fault-recall-delta-5seeds.png','20개 TEP fault에서 Proposed와 Pair-control의 5-seed 평균 Recall 차이. 17개에서 증가하고 3개에서 감소했습니다.','각 막대는 5개 seed의 평균 Recall 차이입니다. Proposed가 Pair-control보다 17개 fault에서 높았고, Fault 1·11·14에서는 낮았습니다.',780)}
+ <details class="overlap-data"><summary>중첩률별 AUPRC · 5개 seed의 평균 ± 표본 표준편차</summary><div class="table-scroll"><table><caption>이상–결측 중첩률별 AUPRC · 5개 seed</caption><thead><tr><th scope="col">중첩률</th><th scope="col">Pair-control</th><th scope="col">Proposed</th></tr></thead><tbody>${['0.0','0.5','1.0'].map(value=>{const p=overlap('Pair-control BRITS',value),q=overlap('Proposed BRITS',value);return `<tr><th scope="row">${Number(value)*100}%</th><td>${range(p.auprc_mean,p.auprc_sample_sd)}</td><td>${range(q.auprc_mean,q.auprc_sample_sd)}</td></tr>`}).join('')}</tbody></table></div></details>
+ <div class="evidence-downloads"><a class="button" href="${base}results/anomaly/team-tensorflow-5seeds-summary.zip" download>팀 실험 요약 CSV ↓</a><a class="text-link" href="${base}results/anomaly/team-5seeds-auprc_overlap_summary.csv" download>AUPRC 요약 CSV ↓</a><a class="text-link" href="${base}results/anomaly/team-5seeds-overall_summary.csv" download>전체 지표 요약 CSV ↓</a><a class="text-link" href="${base}results/anomaly/team-5seeds-fault_recall_summary.csv" download>고장별 Recall 요약 CSV ↓</a></div><p class="repository-note">팀 저장소 비공개 · 공개 다운로드에는 집계 지표만 포함합니다.</p></div>`;
 }
 
 export function projectMedia(slug: string, base: string) {
