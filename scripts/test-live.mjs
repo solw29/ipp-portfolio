@@ -123,6 +123,35 @@ try {
     }
     assert.deepEqual(await page.locator('.card-number').allTextContents(), projects.map(p=>`/${p.number}`));
   });
+  await check('Project previews, focus return and detail navigation', async () => {
+    for(const project of projects){
+      const trigger=page.locator(`[data-project-title="${project.slug}"]`);
+      await trigger.click();
+      const dialog=page.locator('#project-preview');
+      assert(await dialog.isVisible());assert.equal(await dialog.getAttribute('data-project'),project.slug);
+      assert.equal(await page.locator('[data-preview-detail]').getAttribute('href'),`./projects/${project.slug}/`);
+      assert(await page.locator('.project-preview-close').evaluate(el=>el===document.activeElement));
+      await page.keyboard.press('Shift+Tab');assert(await page.locator('[data-preview-detail]').evaluate(el=>el===document.activeElement));
+      await page.keyboard.press('Escape');assert.equal(await dialog.getAttribute('open'),null);
+      assert(await trigger.evaluate(el=>el===document.activeElement));
+      assert.equal(await page.locator('#cursor-trail').evaluate(el=>el.parentElement.tagName),'BODY');
+    }
+    await page.locator('[data-project-title="scopion"]').click();
+    assert.deepEqual(await page.locator('.preview-stat strong').allTextContents(),['92%','13 / 15','50개사','14개']);
+    assert.deepEqual(await page.locator('.preview-comparison strong').allTextContents(),['27%','41%','89%','92%']);
+    await page.locator('.preview-stat').first().hover();await visible();
+    assert.equal(await page.locator('#custom-cursor').evaluate(el=>el.parentElement.id),'project-preview');
+    const box=await page.locator('.preview-stat').first().boundingBox();
+    await page.mouse.move(box.x+20,box.y+25);await page.mouse.move(box.x+75,box.y+45,{steps:6});assert(await pixels());
+    await page.screenshot({path:`${output}/scopion-preview.png`});
+    await page.locator('[data-preview-detail]').click();await page.waitForURL(`${base}/projects/scopion/`);
+    assert((await page.locator('h1').innerText()).includes('SCOPION'));
+    await go('/');await page.waitForFunction(()=>document.querySelector('.project-filters')?.hidden===false);
+    await page.locator('[data-project-title="scopion"]').click();
+    await page.locator('.project-preview-close').click();assert.equal(await page.locator('#project-preview').getAttribute('open'),null);
+    await page.locator('[data-project-title="scopion"]').click();await page.mouse.click(2,2);
+    assert.equal(await page.locator('#project-preview').getAttribute('open'),null);
+  });
   await check('Contact: email/GitHub only, copy works, no telephone', async () => {
     assert.equal(await page.locator('#contact .contact-row').count(), 2);
     assert.equal(await page.locator('#contact .contact-row a[href^="mailto:"]').getAttribute('href'), 'mailto:minteugene59@gmail.com');
@@ -267,6 +296,14 @@ try {
         const card=page.locator(`[data-project="${p.slug}"]`);await card.scrollIntoViewIfNeeded();
         assert(await card.isVisible());
         assert(await card.evaluate(el=>el.scrollWidth<=el.clientWidth));
+      }
+      await page.mouse.move(2,2);
+      await page.evaluate(()=>document.fonts.ready);
+      await page.waitForFunction(()=>[...document.querySelectorAll('.project-card')].every(el=>!el.classList.contains('reveal-ready')||el.classList.contains('is-visible')));
+      await page.locator('.project-card').evaluateAll(async nodes=>{await Promise.allSettled(nodes.flatMap(el=>el.getAnimations().map(animation=>animation.finished)))});
+      if(width>=640){
+        const boxes=await page.locator('.project-card').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return {width:r.width,height:r.height,bottom:r.bottom}}));
+        for(let i=0;i<boxes.length;i+=2){assert(Math.abs(boxes[i].width-boxes[i+1].width)<1);assert(Math.abs(boxes[i].height-boxes[i+1].height)<1);assert(Math.abs(boxes[i].bottom-boxes[i+1].bottom)<1,`${width}px row ${i/2+1} bottom mismatch: ${JSON.stringify(boxes.slice(i,i+2))}`);}
       }
       await page.screenshot({path:`${output}/projects-${width}.png`});
       for(const p of projects){

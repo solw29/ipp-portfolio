@@ -1,7 +1,9 @@
+import {initProjectPreviews} from './project-preview-ui';
 import { initCursor } from './cursor';
 import { profile } from './data';
 
 initCursor(); // Cursor must not depend on unrelated gallery/navigation initialization.
+initProjectPreviews();
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(pointer: fine) and (hover: hover)');
