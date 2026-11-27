@@ -22,9 +22,15 @@ toggle?.addEventListener('click',event=>{
  toggle.setAttribute('aria-expanded',String(open));
  toggle.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
  nav?.classList.toggle('open',open);
- if(open && event.detail===0)requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(toggle.getAttribute('aria-expanded')==='true')navLinks[0]?.focus({preventScroll:true});
- }));
+ if(open && event.detail===0)requestAnimationFrame(()=>{
+  // Wait for the menu to become visible before moving keyboard focus.
+  const transitions=nav?.getAnimations({subtree:true}) ?? [];
+  void Promise.allSettled(transitions.map(animation=>animation.finished)).then(()=>{
+   if(toggle.getAttribute('aria-expanded')==='true' && nav?.classList.contains('open')){
+    navLinks[0]?.focus({preventScroll:true});
+   }
+  });
+ });
 });
 navLinks.forEach(a=>a.addEventListener('click',()=>{
  const wasOpen=toggle?.getAttribute('aria-expanded')==='true';
