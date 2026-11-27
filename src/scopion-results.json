@@ -1,0 +1,91 @@
+{
+  "scope": "팀 평가 · 유류 영수증 중심 MVP · 실제 운영 성능 아님",
+  "receipt": {
+    "documents": 17,
+    "fields": 68,
+    "correct": 62,
+    "incorrect": 2,
+    "missing": 4,
+    "precision": 97,
+    "recall": 91,
+    "f1": 94,
+    "scoring": "유종·리터·금액·날짜 각 17개. 유종은 휘발유·경유 기준이며 고급·보통·무연은 휘발유로 통합 채점.",
+    "source": "최종 발표자료 7쪽"
+  },
+  "simulation": {
+    "vehicles": 60,
+    "months": 12,
+    "recordsApprox": 2847,
+    "runs": 5,
+    "thresholdK": 3.5,
+    "minimumSegments": 6,
+    "methods": [
+      {
+        "method": "규칙+MAD",
+        "precision": 87,
+        "recall": 97,
+        "f1": 92
+      },
+      {
+        "method": "규칙 단독",
+        "precision": 100,
+        "recall": 80,
+        "f1": 89
+      },
+      {
+        "method": "MAD 단독",
+        "precision": 67,
+        "recall": 30,
+        "f1": 41
+      },
+      {
+        "method": "이동평균",
+        "precision": 24,
+        "recall": 30,
+        "f1": 27
+      }
+    ],
+    "requestsPerVehicleMonth": 0.39,
+    "falseAlarmsPerVehicleMonth": 0.05,
+    "source": "최종 발표자료 7쪽 · 최종 보고서 26·27쪽"
+  },
+  "reproduction": {
+    "vehicles": 20,
+    "records": 931,
+    "errors": 89,
+    "precision": 77,
+    "recall": 98,
+    "f1": 86,
+    "source": "최종 발표자료 7쪽 · 최종 보고서 26쪽"
+  },
+  "independent": {
+    "vehicles": 2,
+    "records": 20,
+    "errors": 5,
+    "truePositives": 4,
+    "falsePositives": 2,
+    "falseNegatives": 1,
+    "precision": 67,
+    "recall": 80,
+    "f1": 73,
+    "definition": "평가 코드를 작성하지 않은 팀원이 오류 5건을 넣은 별도 자료를 코드 수정 없이 1회 실행. 외부 기관의 독립 평가가 아님.",
+    "source": "최종 발표자료 7쪽 · 최종 보고서 26쪽"
+  },
+  "errors": [
+    {
+      "title": "정상 변동의 오경보",
+      "description": "정상적인 연비 변동이나 중간 영수증 누락 이후 구간이 이상으로 표시됐습니다. 연비 급변 유형의 정밀도는 규칙+MAD 52%, MAD 단독 37%로 전체 집계와 다릅니다.",
+      "source": "발표자료 8쪽 · 보고서 27쪽"
+    },
+    {
+      "title": "허용 오차 안의 미탐지",
+      "description": "20행 확인에서 숫자 두 자리를 바꾼 금액 차이 270원이 허용 오차 0.5% 안에 있어 탐지되지 않았습니다.",
+      "source": "발표자료 8쪽 · 보고서 27쪽"
+    },
+    {
+      "title": "영수증 필드 오추출·누락",
+      "description": "할인 전 금액·날짜 오추출, 숫자 오독과 유종·리터 등 필수값 누락이 있었습니다. 한 사진에 영수증이 둘 이상 포함된 경우 인식을 거부해 영수증별 업로드가 필요했습니다.",
+      "source": "최종 발표자료 7·8쪽"
+    }
+  ]
+}

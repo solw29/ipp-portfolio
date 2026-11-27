@@ -116,3 +116,16 @@ html[data-theme=light] .syntax-value{color:#246876}
 .research-document-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .research-document-actions .text-link{min-height:44px;font-size:11px}
 @media(max-width:639px){.research-documents{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:22px}.research-document-card{padding:16px}.research-document-header h3{font-size:18px}}
+
+/* SCOPION final-source notes use the existing detail/table/document styles. */
+.scopion-video-status,.scopion-contribution-note,.scopion-workflow-notes{margin-top:26px;padding:20px;border:1px solid var(--border-default);border-radius:10px;background:var(--bg-secondary)}
+.scopion-video-status p{margin-top:10px;font-size:13px;color:var(--text-secondary)}
+.scopion-contribution-note details{margin-top:16px}.scopion-contribution-note summary{font-size:13px;color:var(--accent-primary);cursor:pointer}.scopion-contribution-note details p{margin-top:12px}
+.scopion-workflow-notes h3,.scopion-evaluation h3{font-size:21px;font-weight:500;line-height:1.7;margin:28px 0 14px}
+.scopion-workflow-notes h3:first-child{margin-top:0}.scopion-evaluation{margin-top:30px}
+.scopion-error-list{padding-left:20px}.scopion-error-list small{font-size:11px;line-height:1.8;color:var(--text-muted)}
+.scopion-legacy-video{margin-top:20px}.scopion-legacy-video video{display:block;width:100%;margin-top:16px}
+@media(max-width:639px){.scopion-video-status,.scopion-contribution-note,.scopion-workflow-notes{padding:16px}.scopion-workflow-notes h3,.scopion-evaluation h3{font-size:19px}}
+@media(max-width:639px){.scopion-evaluation .table-scroll table{min-width:0;table-layout:fixed}.scopion-evaluation .table-scroll th,.scopion-evaluation .table-scroll td{padding:12px 6px;font-size:11px;white-space:normal;overflow-wrap:anywhere}.scopion-evaluation .table-scroll th:first-child{width:45%}.scopion-evaluation .table-scroll td{white-space:nowrap;text-align:right}}
+
+@media(max-width:639px){.scopion-flow{grid-template-columns:minmax(0,1fr)}}

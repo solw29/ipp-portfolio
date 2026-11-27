@@ -1,0 +1,72 @@
+[
+  {
+    "document": "presentation",
+    "pages": 17,
+    "technicalPageChecks": [
+      {
+        "page": 5,
+        "check": "identical text"
+      },
+      {
+        "page": 6,
+        "check": "identical text"
+      },
+      {
+        "page": 7,
+        "check": "identical text"
+      },
+      {
+        "page": 8,
+        "check": "identical text"
+      },
+      {
+        "page": 9,
+        "check": "identical text"
+      }
+    ],
+    "independentTextPrivacyCheck": "passed",
+    "removedAppendixUniqueImageCount": 0,
+    "removedAppendixUniqueImagesAbsent": null
+  },
+  {
+    "document": "report",
+    "pages": 33,
+    "technicalPageChecks": [
+      {
+        "page": 18,
+        "check": "same characters after professional title replacement; extraction order may differ"
+      },
+      {
+        "page": 19,
+        "check": "identical text"
+      },
+      {
+        "page": 20,
+        "check": "identical text"
+      },
+      {
+        "page": 21,
+        "check": "identical text"
+      },
+      {
+        "page": 26,
+        "check": "identical text"
+      },
+      {
+        "page": 27,
+        "check": "identical text"
+      },
+      {
+        "page": 30,
+        "check": "identical text"
+      },
+      {
+        "page": 31,
+        "check": "identical text"
+      }
+    ],
+    "independentTextPrivacyCheck": "passed",
+    "removedAppendixUniqueImageCount": 12,
+    "removedAppendixUniqueImagesAbsent": true
+  }
+]

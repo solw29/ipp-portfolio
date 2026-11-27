@@ -180,14 +180,36 @@ try {
         await image.scrollIntoViewIfNeeded();
         assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0; }));
       }
-      if (slug === 'scopion' || slug === 'teamsync-ai') {
+      if (slug === 'teamsync-ai') {
         await page.waitForFunction(() => document.querySelector('video').readyState >= 1);
         const duration=await page.locator('video').evaluate(v=>v.duration);assert(duration>0);
-        if(slug==='scopion')assert(Math.abs(duration-90.8)<1);
         if(slug==='teamsync-ai')assert(Math.abs(duration-105)<1,'TeamSync must serve the updated 1:45 video');
         await page.locator('video').evaluate(v=>v.play());
         await page.waitForFunction(()=>document.querySelector('video').currentTime>0.1);
         await page.locator('video').evaluate(v=>v.pause());
+      }
+      if (slug === 'scopion') {
+        assert.equal(await page.locator('video').count(),0,'Early prototype video must not be presented as final MVP');
+        assert.equal(await page.locator('.scopion-materials .research-document-card').count(),2);
+        const summary=await page.locator('.detail-summary').innerText();
+        assert(summary.includes('별도 통계 점검'));
+        assert((await page.locator('.scopion-evaluation').innerText()).includes('17장'));
+        assert((await page.locator('.scopion-evaluation').innerText()).includes('68필드'));
+        assert((await page.locator('.scopion-evaluation').innerText()).includes('F1'));
+        assert((await page.locator('.scopion-evaluation').innerText()).includes('94%'));
+        assert((await page.locator('.scopion-evaluation').innerText()).includes('92%'));
+        assert((await page.locator('.scopion-evaluation').innerText()).includes('73%'));
+        assert((await page.locator('.scopion-workflow-notes').innerText()).includes('승인 로직에 자동 반영되지 않습니다'));
+        assert((await page.locator('.scopion-contribution-note').innerText()).includes('개인 담당과 팀 범위'));
+        for(const image of await page.locator('.scopion-materials img').all()){
+          await image.scrollIntoViewIfNeeded();assert(await image.evaluate(async el=>{await el.decode();return el.naturalWidth>0;}));
+        }
+        for(const file of ['scopion-final-presentation.pdf','scopion-final-report.pdf']){
+          const response=await page.request.get(`${base}/documents/${file}`);
+          assert.equal(response.status(),200);assert((await response.body()).subarray(0,5).toString()==='%PDF-');
+        }
+        // Assets stay at the established replacement paths even while the legacy player is hidden.
+        for(const asset of ['scopion-demo.mp4','scopion-demo-poster.jpg'])assert.equal((await page.request.head(`${base}/media/${asset}`)).status(),200);
       }
       if (slug === 'shopping-qa') {
         assert.equal(await page.locator('.research-document-card').count(),2);

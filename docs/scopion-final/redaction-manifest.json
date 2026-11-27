@@ -1,0 +1,150 @@
+[
+  {
+    "kind": "presentation",
+    "publicFile": "scopion-final-presentation.pdf",
+    "sourcePages": 17,
+    "pages": 17,
+    "removedSourcePages": [],
+    "sourceUploadDateKST": "2026-11-28",
+    "blackFilledRectangles": 0,
+    "method": "rebuilt from newly uploaded originals; consistent company pseudonyms; no black masking overlays",
+    "aliasLabels": [
+      "자동차부품 제조기업 A사",
+      "자동차부품 제조기업 B사",
+      "자동차부품 제조기업 C사",
+      "자동차부품 제조기업 D사",
+      "자동차부품 제조기업 E사",
+      "자동차부품 제조기업 F사",
+      "자동차부품 제조기업 G사",
+      "자동차부품 제조기업 H사",
+      "자동차부품 제조기업 I사",
+      "자동차부품 제조기업 J사",
+      "자동차부품 제조기업 K사",
+      "자동차부품 제조기업 L사",
+      "자동차부품 제조기업 M사",
+      "자동차부품 제조기업 N사",
+      "자동차부품 제조기업 O사",
+      "자동차부품 제조기업 P사"
+    ],
+    "privateOriginalMappingPublished": false,
+    "sourceSha256": "6b2039f23ccde3a5cc5c7bb45cd19c029e4baf446816170f49ae842af13b5eb7",
+    "publicSha256": "3945590b590a4ac7cb34a444ba6ab4c9d06b7507f4173d9fa48e00650cff1927",
+    "bytes": 978453,
+    "modifiedPages": [
+      {
+        "page": 2,
+        "replacedTextAreas": 5,
+        "minimumScale": 0.97
+      },
+      {
+        "page": 3,
+        "replacedTextAreas": 1,
+        "minimumScale": 0.97
+      },
+      {
+        "page": 4,
+        "replacedTextAreas": 1,
+        "minimumScale": 0.956
+      },
+      {
+        "page": 11,
+        "replacedTextAreas": 1,
+        "minimumScale": 0.943
+      },
+      {
+        "page": 12,
+        "replacedTextAreas": 4,
+        "minimumScale": 0.959
+      },
+      {
+        "page": 13,
+        "replacedTextAreas": 2,
+        "minimumScale": 1.0
+      },
+      {
+        "page": 14,
+        "replacedTextAreas": 2,
+        "minimumScale": 0.95
+      }
+    ],
+    "minimumTextScale": 0.943
+  },
+  {
+    "kind": "report",
+    "publicFile": "scopion-final-report.pdf",
+    "sourcePages": 35,
+    "pages": 33,
+    "removedSourcePages": [
+      34,
+      35
+    ],
+    "sourceUploadDateKST": "2026-11-28",
+    "blackFilledRectangles": 0,
+    "method": "rebuilt from newly uploaded originals; consistent company pseudonyms; no black masking overlays",
+    "aliasLabels": [
+      "자동차부품 제조기업 A사",
+      "자동차부품 제조기업 B사",
+      "자동차부품 제조기업 C사",
+      "자동차부품 제조기업 D사",
+      "자동차부품 제조기업 E사",
+      "자동차부품 제조기업 F사",
+      "자동차부품 제조기업 G사",
+      "자동차부품 제조기업 H사",
+      "자동차부품 제조기업 I사",
+      "자동차부품 제조기업 J사",
+      "자동차부품 제조기업 K사",
+      "자동차부품 제조기업 L사",
+      "자동차부품 제조기업 M사",
+      "자동차부품 제조기업 N사",
+      "자동차부품 제조기업 O사",
+      "자동차부품 제조기업 P사"
+    ],
+    "privateOriginalMappingPublished": false,
+    "sourceSha256": "80ccd963208aebedd16974bed9d9f487f0771d5f071a3cd4918b4699757ea30e",
+    "publicSha256": "8fcb7510d5be3c4c9a6a5fbdbc2153143bc6d0d17e67c98dabf91112476be1b0",
+    "bytes": 943346,
+    "modifiedPages": [
+      {
+        "page": 3,
+        "replacedTextAreas": 4,
+        "minimumScale": 0.982
+      },
+      {
+        "page": 9,
+        "replacedTextAreas": 1,
+        "minimumScale": 1.0
+      },
+      {
+        "page": 13,
+        "replacedTextAreas": 1,
+        "minimumScale": 0.969
+      },
+      {
+        "page": 17,
+        "replacedTextAreas": 1,
+        "minimumScale": 0.955
+      },
+      {
+        "page": 18,
+        "replacedTextAreas": 4,
+        "minimumScale": 1.0
+      },
+      {
+        "page": 24,
+        "replacedTextAreas": 3,
+        "minimumScale": 0.944
+      },
+      {
+        "page": 25,
+        "replacedTextAreas": 2,
+        "minimumScale": 1.0
+      },
+      {
+        "page": 28,
+        "replacedTextAreas": 3,
+        "minimumScale": 0.951
+      }
+    ],
+    "minimumTextScale": 0.944
+  }
+]
