@@ -296,9 +296,15 @@ try {
     report.externalLinks=[];
     const urls=[...new Set(projects.flatMap(p=>(p.links||[]).map(l=>l.url)).filter(url=>url.startsWith('https://')))];
     for(const url of urls){
-      let response=await page.request.get(url,{timeout:30000});
-      if(response.status()===429){await pause(5000);response=await page.request.get(url,{timeout:30000});}
-      const result={url,status:response.status()};report.externalLinks.push(result);
+      const attempts=[];
+      let response;
+      for(let attempt=0;attempt<3;attempt++){
+        response=await page.request.get(url,{timeout:30000});
+        attempts.push(response.status());
+        if(response.status()!==429 && response.status()<500)break;
+        if(attempt<2)await pause(1500*(attempt+1));
+      }
+      const result={url,status:response.status(),attempts};report.externalLinks.push(result);
       // GitHub can rate-limit shared hosted runners. Verify the exact public source
       // only for 429; preserve the original status instead of claiming HTTP 200.
       if(response.status()===429 && url.startsWith('https://github.com/')){
