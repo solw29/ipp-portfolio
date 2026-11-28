@@ -5,10 +5,10 @@ import { createServer } from 'vite';
 import { execFileSync } from 'node:child_process';
 
 const source = await createServer({configFile:false,server:{middlewareMode:true},appType:'custom',optimizeDeps:{noDiscovery:true,include:[]}});
-let projects, filters;
+let projects, filters, profile;
 try {
   const data=await source.ssrLoadModule('/src/data.ts');
-  projects=data.allProjects; filters=data.projectFilters;
+  projects=data.allProjects; filters=data.projectFilters; profile=data.profile;
 } finally { await source.close(); }
 const requiredOrder=['teamsync-ai','adhd-planner','scopion','shopping-qa','anomaly-detection','housing-price'];
 assert.deepEqual(projects.map(p=>p.slug),requiredOrder,'Six projects must follow the requested order');
@@ -71,15 +71,15 @@ try {
     return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0);
   });
   await go('/'); await page.waitForTimeout(1100);
-  await check('Hero and exact 15 technology cards', async () => {
+  await check('Hero and exact 14 technology cards', async () => {
     assert((await page.locator('h1').innerText()).includes('CHUNG'));
-    assert.deepEqual(await page.locator('#skills .skill-name').allTextContents(), ['Python','C','Java','TypeScript','JSP','Vite','Tailwind CSS','Oracle Database','MySQL','PyTorch','TensorFlow','Hugging Face Transformers','Linux','Git','GitHub']);
+    assert.deepEqual(await page.locator('#skills .skill-name').allTextContents(), ['Python','C','Java','TypeScript','JSP','Vite','Tailwind CSS','Oracle Database','MySQL','TensorFlow','Hugging Face Transformers','Linux','Git','GitHub']);
     assert.equal(await page.locator('.project-card').count(), projects.length);
     assert.deepEqual(await page.locator('.project-card').evaluateAll(cards=>cards.map(c=>c.dataset.project)),requiredOrder);
     assert.equal(await page.locator('.tech-category').count(),5);
-    assert((await page.locator('.hero-description').innerText()).includes('일상에서 느낀 불편함을 개발로 해결해 보는 것을 좋아합니다.'));
-    assert((await page.locator('.hero-description').innerText()).includes('필요한 기술을 하나씩 배우며 아이디어를 실제 기능으로 만들어 갑니다.'));
-    assert.equal(await page.locator('.about-lead').innerText(),'작은 아이디어도 실제로 구현하는 여러 프로젝트를 경험하며 개발자로서의 방향을 찾아가고 있습니다.');
+    assert((await page.locator('.hero-description').innerText()).includes('직접 쓰면서 불편했던 점을 고쳐 가며 웹·API·AI 기능을 만듭니다.'));
+    assert((await page.locator('.hero-description').innerText()).includes(profile.introduction));
+    assert.equal(await page.locator('.about-lead').innerText(),'웹 서비스·API·AI 자동화 도구를 직접 만들고, 데이터·AI 모델 실험으로 결과를 검증해 왔습니다.');
     assert.equal(await page.locator('#how-i-work-title').innerText(),'How I Work.');
     assert.equal(await page.locator('.work-principles article').count(),3);
     assert.equal(await page.locator('#tech-group-2').innerText(),'DB');
@@ -194,9 +194,9 @@ try {
         assert((await link.getAttribute('rel')).includes('noreferrer'));
       }
       if(slug==='teamsync-ai'){
-        assert((await page.locator('#results').innerText()).includes('3/6쌍'));
+        assert((await page.locator('#results').innerText()).includes('6쌍 중 3쌍'));
         assert((await page.locator('#results').innerText()).includes('오탐 2건'));
-        assert((await page.locator('#limitations').innerText()).includes('합성 사례'));
+        assert((await page.locator('#limitations').innerText()).includes('테스트 PR'));
         assert((await page.locator('#limitations').innerText()).includes('JSON Import'));
         assert.equal(await page.locator('.project-links a').count(),4);
       }
@@ -215,7 +215,7 @@ try {
         const result=await page.locator('#results').innerText();
         assert(!result.includes('0.5861'));assert(!result.includes('16.6%'));
         assert(result.includes('17개'));assert(result.includes('3개'));assert(result.includes('0.91%에서 0.94%'));
-        assert((await page.locator('#role').innerText()).includes('PyTorch'));
+        assert((await page.locator('#role').innerText()).includes('팀장'));
         assert((await page.locator('.project-meta').innerText()).includes('팀 TensorFlow 5개 seed 최종 평가 완료'));
         for(const file of ['auprc-overlap-5seeds.png','fault-recall-delta-5seeds.png']){
           const image=page.locator(`.experiment-evidence img[src$="${file}"]`);await image.scrollIntoViewIfNeeded();
@@ -239,7 +239,7 @@ try {
         assert.equal(await page.locator('video').count(),0,'Early prototype video must not be presented as final MVP');
         assert.equal(await page.locator('.scopion-materials .research-document-card').count(),2);
         const summary=await page.locator('.detail-summary').innerText();
-        assert(summary.includes('별도 통계 점검'));
+        assert(summary.includes('별도 통계 기능'));
         assert((await page.locator('.scopion-evaluation').innerText()).includes('17장'));
         assert((await page.locator('.scopion-evaluation').innerText()).includes('68필드'));
         assert((await page.locator('.scopion-evaluation').innerText()).includes('F1'));

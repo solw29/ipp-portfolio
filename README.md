@@ -22,7 +22,7 @@ Graphite Cyan 디자인을 바탕으로 TypeScript와 Vite를 사용합니다. �
 | 반응형·접근성 | 모바일 메뉴, 키보드 포커스 이동, 본문 바로가기, 텍스트 대체 설명, Reduced Motion, 터치 환경 기본 커서 |
 | 검증 자동화 | Vercel 실주소에 접속하는 Chromium 테스트와 영상·화면·JSON 결과를 GitHub Actions에 보관 |
 
-사이트에서 소개하는 연구 프로젝트의 PyTorch·TensorFlow·RAG 실험과 **이 웹사이트를 구현한 기술은 구분**합니다. 웹사이트 자체에는 React, 서버 API, 데이터베이스, 로그인이나 CMS를 사용하지 않았습니다.
+사이트에서 소개하는 연구 프로젝트의 TensorFlow·RAG 실험과 **이 웹사이트를 구현한 기술은 구분**합니다. 웹사이트 자체에는 React, 서버 API, 데이터베이스, 로그인이나 CMS를 사용하지 않았습니다.
 
 ## 사용 기술
 
@@ -33,7 +33,7 @@ Graphite Cyan 디자인을 바탕으로 TypeScript와 Vite를 사용합니다. �
 - **Playwright / Chromium**: 실제 마우스·키보드·터치 입력과 페이지 이동 검증, 영상 기록
 - **Vercel / GitHub Actions**: 정적 사이트 배포 설정 및 실사이트 회귀 검사
 
-폰트는 Fontsource 패키지에서 번들링합니다. 기술 아이콘은 로컬 Simple Icons 패키지와 Devicon SVG를 사용합니다. 원본 Notion의 기술 목록은 5개 카테고리·15개 카드이며, 이는 프로젝트·학습 경험 목록입니다. JSP는 검증된 독립 로고를 확보하지 못해 별 아이콘으로 표시합니다.
+폰트는 Fontsource 패키지에서 번들링합니다. 기술 아이콘은 로컬 Simple Icons 패키지와 Devicon SVG를 사용합니다. JSP는 검증된 독립 로고를 확보하지 못해 별 아이콘으로 표시합니다.
 
 ## 설계와 문제 해결
 
@@ -154,7 +154,7 @@ public/                   실제 시연 영상·포스터·실험 자료
 
 6개 프로젝트를 **TeamSync AI → ADHD Planner · Let's Go → SCOPION → Shopping QA RAG → Anomaly Detection → Housing Price Prediction** 순서로 소개합니다. `allProjects` 한 곳에서 카드 번호·필터 개수·정적 상세 URL·이전/다음 탐색을 결정합니다. Skills 5개 카테고리·15개 기술, 커서 코드와 기존 연구 자료는 유지했습니다.
 
-TeamSync는 실제 저장소의 평가 보고서·로컬 대시보드 캡처·시연 영상을 연결합니다. PR 12건은 통제된 합성 사례이며, 생성 테스트 3/6쌍 검출·오탐 2건과 JSON Import·미배포 상태를 함께 설명합니다. Planner는 Vanilla JavaScript·Node.js·DB 어댑터·revision 충돌 처리를 설명하며, 닉네임 기반 로그인과 자동 테스트 보강 필요성을 명시합니다.
+TeamSync는 실제 저장소의 평가 보고서·로컬 대시보드 캡처·시연 영상을 연결합니다. PR 12건은 직접 만든 테스트 PR이며, 생성 테스트 3/6쌍 검출·오탐 2건과 JSON Import·미배포 상태를 함께 설명합니다. Planner는 Vanilla JavaScript·Node.js·DB 어댑터·revision 충돌 처리를 설명하며, 닉네임 기반 로그인과 자동 테스트 보강 필요성을 명시합니다.
 
 P0 로컬 검증 후 운영 반영을 진행합니다. 최신 운영 검증은 GitHub Actions의 상태와 기대/실제 배포 SHA를 함께 확인하세요. 배포 주소의 이전 버전을 최신 변경의 검증 결과로 취급하지 않습니다. 로컬 검토용 녹화는 Git에 포함하지 않으며, 운영 테스트 영상은 Actions Artifacts로 제공합니다. [변경 파일·출처·로컬 검증·남은 항목](docs/p0-revision/README.md)을 확인하세요.
 
