@@ -77,9 +77,9 @@ try {
     assert.equal(await page.locator('.project-card').count(), projects.length);
     assert.deepEqual(await page.locator('.project-card').evaluateAll(cards=>cards.map(c=>c.dataset.project)),requiredOrder);
     assert.equal(await page.locator('.tech-category').count(),5);
-    assert((await page.locator('.hero-description').innerText()).includes('직접 쓰면서 불편했던 점을 고쳐 가며 웹·API·AI 기능을 만듭니다.'));
+    assert((await page.locator('.hero-description').innerText()).includes('필요한 기능을 직접 구현합니다. 웹 서비스에 외부 API와 AI 모델을 연결하고, 데이터로 결과를 검증합니다.'));
     assert((await page.locator('.hero-description').innerText()).includes(profile.introduction));
-    assert.equal(await page.locator('.about-lead').innerText(),'웹 서비스·API·AI 자동화 도구를 직접 만들고, 데이터·AI 모델 실험으로 결과를 검증해 왔습니다.');
+    assert.equal(await page.locator('.about-lead').innerText(),'웹 서비스와 AI 자동화 도구를 직접 만들고, 데이터·AI 모델 실험으로 결과를 검증해 왔습니다.');
     assert.equal(await page.locator('#how-i-work-title').innerText(),'How I Work.');
     assert.equal(await page.locator('.work-principles article').count(),3);
     assert.equal(await page.locator('#tech-group-2').innerText(),'DB');
