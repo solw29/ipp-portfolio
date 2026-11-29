@@ -20,6 +20,7 @@ export interface Project {
   cardTags?: string[];
   engineering?: string[];
   demo?: {src: string; poster?: string; caption: string; description: string};
+  architecture?: {src: string; alt: string; caption: string; width: number; height: number};
   period: string; team: string; status: string; ongoing: boolean;
   summary: string; role: string; tags: string[]; outcome: string;
   context: string; responsibilities: string[]; flow: string[];
@@ -54,11 +55,10 @@ export const experience: Project = {
   ],
   results:[
     "실제 영수증 17장·68개 필드에서 정밀도 97% · 재현율 91% · F1 94%를 기록했습니다. 정확 추출 62건, 오추출 2건, 누락 4건이며 금액·날짜 오인식과 유종·리터 누락 사례를 확인했습니다.",
-    "차량 60대·12개월 주유 기록 약 2,847건(합성 오류 포함)에서 규칙+MAD 점검의 5회 평균 F1은 92%였습니다. (별도 재현 실행 86%, 소규모 독립 확인 73%)",
-    "위 수치는 팀 전체 평가입니다. 소규모 독립 확인은 평가 코드를 작성하지 않은 팀원이 수행했으며 외부 기관 평가는 아닙니다.",
+    "차량 60대·12개월 주유 기록 약 2,847건(합성 오류 포함)에서 규칙+MAD 점검의 5회 평균 F1은 92%였습니다. 별도 재현 실행에서는 86%, 평가 코드를 쓰지 않은 팀원의 소규모 독립 확인에서는 73%였습니다. 모두 팀 평가입니다.",
   ],
   limits:[
-    "실제 데이터 검증은 영수증 17장 규모이며, 이상 점검 성능은 주로 합성 데이터 기반입니다(성능은 유류 영수증 기준). 실제 사업장 데이터로 재검증이 필요합니다.",
+    "실제 데이터 검증은 영수증 17장 규모이고, 이상 점검 성능은 주로 합성 데이터 기준입니다. 실제 사업장 데이터로 재검증이 필요합니다.",
     "차량별 MAD와 법인카드 대조는 관리자용 참고 기능으로 승인 과정과 자동 연동되지 않으며, 법인카드 대조 정확도는 평가하지 못했습니다.",
     "현재는 브라우저 로컬 저장과 시연용 역할 선택 방식입니다. 실서비스에는 서버 DB, 인증·권한 통제, 변경 이력 관리가 필요하고, 문서 인식은 외부 AI 처리를 포함합니다.",
     "배출계수는 서울시 2023년 인벤토리 값을 예시로 사용했습니다. 제출용으로는 적용 연도·출처별 검증이 필요하며, 업무시간 절감 효과는 측정하지 못했습니다.",
@@ -73,21 +73,22 @@ export const experience: Project = {
 export const projects: Project[] = [
   {
     slug: 'shopping-qa', category: 'RESEARCH · RAG', filters: ['ai','data'], title: '신뢰성 인지 쇼핑 QA RAG', subtitle: '이커머스 상품정보 기반 신뢰성 인지 RAG',
-    period: '2026.09 — 2026.11', team: '2인 연구형 캡스톤', status: '투고·포스터 발표 완료', ongoing: false,
-    summary: '상품 설명과 리뷰가 상충하거나 근거가 부족할 때, 답변 방식을 조절하는 RAG를 연구했습니다.',
+    period: '2026.09 — 2026.11', team: '2인 연구형 캡스톤', status: '투고·포스터 발표 완료 · 후속 실험 진행 중', ongoing: true,
+    summary: '상품 설명과 리뷰가 상충하거나 근거가 부족할 때, 답변 방식을 조절하는 RAG를 연구했습니다. AI Judge 예비 평가에서 근거 없는 단정 비율을 LLM 단독 23.2%에서 13.1%로 낮췄지만, 출처 구분 RAG(6.1%)에는 못 미쳤습니다.',
     cardTags: ['Python','Hugging Face','scikit-learn','OpenAI API'],
     links: [{label:'Research Poster',url:'/documents/ack-2026-poster.pdf'},{label:'Research Paper',url:'/documents/ack-2026-paper.pdf'}],
     role: '데이터 라벨링 · 근거 상태 분류 · 비교 실험', tags: ['Python', 'Hugging Face Transformers', 'scikit-learn', 'OpenAI API'],
     outcome: '분류 오류가 답변 품질의 병목임을 비교 실험으로 확인',
     context: '상품 설명과 사용자 리뷰가 서로 다르거나 질문에 답할 근거가 부족한 상황을 다뤘습니다. 근거 상태를 분류하고 그에 맞춰 답변하도록 하는 접근을 비교했습니다.',
-    responsibilities: ['247개 상품의 평가 데이터 600건을 팀원과 공동 라벨링·검증', '상품 단위로 데이터를 분리하고 DeBERTa 기반 근거 상태 분류기 학습 코드 구현·실행', 'OpenAI API 답변 생성 및 RAG 비교 실험 코드 구현·실행', 'AI Judge 예비 평가 결과 정리, 정답 근거 상태를 직접 입력했을 때와 비교하는 분석(정답 입력 비교)'],
+    responsibilities: ['247개 상품의 평가 데이터 600건을 팀원과 공동 라벨링·검증', '상품 단위로 데이터를 분리하고 DeBERTa 기반 근거 상태 분류기 학습 코드 구현·실행', 'OpenAI API 답변 생성 및 RAG 비교 실험 코드 구현·실행', 'AI Judge 예비 평가 결과 정리, 정답 근거 상태를 직접 입력했을 때와 비교하는 분석'],
     flow: ['상품·리뷰 데이터', '근거 상태 분류', '답변 방식 조절', '비교 평가'],
-    results: ['AI Judge 예비 평가에서 LLM 단독·기본 RAG보다 근거 없는 단정이 적었습니다.', '근거 상태에 따라 답변을 조절하는 방식은 출처 구분 RAG를 전반적으로 앞서지는 못했습니다.', '정답 근거 상태를 입력한 결과와 비교하여 분류 오류가 답변 품질의 병목임을 확인했습니다.', 'ACK 2026 논문경진대회에 투고하고 11월 6일 포스터로 발표했습니다.'],
-    limits: ['AI Judge 기반 예비 평가이며 사람 평가는 후속 과제입니다. 모든 비교 방식을 앞선 결과는 아닙니다.'],
+    results: ['600건 평가셋(247개 상품)에서 DeBERTa 근거 상태 분류기의 Test Macro-F1은 0.470이었고, 상충·불충분 판별이 상대적으로 어려웠습니다.', 'AI Judge 예비 평가에서 근거 없는 단정(Overclaim) 비율은 제안 모델 13.1%로 LLM 단독 23.2%·기본 RAG 16.2%보다 낮았지만, 출처 구분 RAG 6.1%보다는 높았습니다. 3지표 평균도 출처 구분 RAG 4.05, 제안 모델 3.95였습니다.', '정답 근거 상태를 입력하면 3지표 평균이 4.32로 가장 높았고, 분류기가 맞힌 사례(4.40)와 틀린 사례(3.55)의 차이가 커서 분류 정확도가 병목임을 확인했습니다.', 'ACK 2026 논문경진대회에 투고하고 11월 6일 포스터로 발표했습니다.', '발표 이후 평가 데이터를 약 2,000건으로 늘리고 라벨링을 재검증한 뒤, 분류기 파인튜닝으로 성능을 높이는 후속 실험을 진행 중입니다.'],
+    limits: ['AI Judge 기반 예비 평가이며 사람 평가는 후속 과제입니다.'],
     learning: '답변 생성보다 앞 단계인 근거 상태 분류의 정확도가 전체 품질을 좌우한다는 점을 확인했고, 다음 개선 대상을 분류기로 좁혔습니다.',
   },
   {
     visuals: [{"kind": "diagram", "src": "../../media/brits-training-design.png", "alt": "같은 사전학습 BRITS에서 두 방법이 분기하며 Proposed에만 고정 Teacher TCN-A 기반의 이상 신호 감쇠 손실을 추가하는 구조.", "caption": "같은 BRITS 체크포인트에서 Pair-control과 Proposed를 학습하고, Proposed에만 고정 Teacher TCN-A 기반의 이상 신호 감쇠 손실을 추가했습니다. 최종 평가는 별도로 학습한 TCN-B에서 수행했습니다.", "width": 1672, "height": 941}],
+    architecture: {"src": "../../media/brits-architecture-overview.png", "alt": "전체 구조도: ① 정상 데이터로 BRITS 사전학습, ② 정상–이상 쌍과 같은 결측 마스크로 추가학습하며 동결 TCN-A의 점수 비교(g_imp < 0.8·g_full)에 따라 손실 L_att를 BRITS에만 역전파, ③ 별도로 학습한 TCN-B로 MAE·AUPRC·Recall·FAR 독립 평가", "caption": "팀 발표 자료(5쪽)의 전체 구조도입니다. 사전학습 체크포인트에서 두 방법이 출발하고, 이상 보존 추가학습에서는 동결 TCN-A의 기울기만 BRITS로 전달하며, 최종 평가는 별도 학습한 TCN-B가 맡습니다.", "width": 3400, "height": 1300},
     slug: "anomaly-detection",
     category: "RESEARCH · DEEP LEARNING",
     filters: ["ai", "data"],
@@ -95,15 +96,15 @@ export const projects: Project[] = [
     subtitle: "BRITS 기반 이상 신호 보존과 TEP 벤치마크 검증",
     period: "2026.09 — 2026.11",
     team: "4인 팀 · 딥러닝 수업",
-    status: "팀 TensorFlow 5개 seed 최종 평가 완료",
+    status: "5개 seed 최종 평가 완료",
     ongoing: false,
-    summary: "제조 시계열의 결측을 채우는 과정에서 이상 신호가 약해지는 문제를 다뤘습니다. 복원 후에도 이상 단서가 남도록 BRITS에 보존 손실을 추가하고, TEP 벤치마크에서 팀 TensorFlow 실험으로 별도 학습한 TCN-B를 이용해 복원 후 탐지 성능을 검증했습니다. 결측률 20%·이상–결측 중첩률 50%에서 AUPRC는 대조군보다 상대 11.24% 높아졌고(0.417→0.464), 정상 복원 MAE는 10.55% 줄었습니다.",
+    summary: "제조 시계열의 결측을 채우는 과정에서 이상 신호가 약해지는 문제를 다뤘습니다. 복원 후에도 이상 단서가 남도록 BRITS에 보존 손실을 추가하고, TEP 벤치마크에서 별도로 학습한 TCN-B로 복원 후 탐지 성능을 검증했습니다.",
     cardTags: ["Python", "TensorFlow", "Keras", "BRITS", "TCN"],
     role: "4인 팀장 · 실험 설계 · 평가 코드 및 결과 검증",
     tags: ["Python", "TensorFlow", "Keras", "BRITS", "TCN"],
-    outcome: "팀 TensorFlow 5회 반복 · 중첩률 50% AUPRC 상대 +11.24% · 정상 복원 MAE −10.55%",
+    outcome: "5회 반복(TensorFlow 구현) · 중첩률 50% AUPRC 상대 +11.24% · 정상 복원 MAE −10.55%",
     context: "결측 복원 모델이 이상 구간의 빈값을 정상 패턴에 가깝게 채우면 후속 탐지기가 이상을 구분할 단서가 약해질 수 있습니다. 정상 데이터의 복원 오차와 복원 후 이상 탐지 성능을 함께 평가하고, 정상–합성 이상 쌍으로 이상 정보의 손실을 통제해 비교했습니다.",
-    responsibilities: ["4인 팀장으로 연구 가설, TEP 데이터 분할, 대조군 및 평가 기준을 설계했습니다.", "전처리부터 학습·평가까지 예비실험을 구현해 팀에 실험 흐름을 공유했습니다. 예비실험은 5개 seed 중 3개를 평가했으며, 아래 최종 성능은 팀 TensorFlow 결과입니다.", "팀이 TensorFlow로 구현한 BRITS·TCN 학습 코드와 데이터 파이프라인을 검토했습니다.", "팀 실험의 평가 코드, 5개 seed 실행 결과 검증, 최종 결과 정리와 보고서 작성을 담당했습니다."],
+    responsibilities: ["4인 팀장으로 연구 가설, TEP 데이터 분할, 대조군 및 평가 기준을 설계했습니다.", "팀 실험의 평가 코드, 5개 seed 실행 결과 검증, 최종 결과 정리와 보고서 작성을 담당했습니다.", "전처리부터 학습·평가까지 예비실험을 구현해 팀에 실험 흐름을 공유했습니다. 예비실험은 5개 seed 중 3개로 진행했고, 아래 최종 성능은 팀의 TensorFlow 구현 결과입니다.", "팀이 TensorFlow로 구현한 BRITS·TCN 학습 코드와 데이터 파이프라인을 검토했습니다."],
     flow: ["TEP 정상 데이터의 run 단위 분할과 Train 기준 표준화", "Spike·Step·Drift 주입 및 정상–합성 이상 쌍에 동일 결측 마스크 적용", "BRITS 사전학습과 Teacher TCN-A 학습·동결", "같은 체크포인트에서 Pair-control과 Proposed 추가 학습", "검증 MAE 증가 5% 이내에서 Teacher TCN-A AUPRC가 가장 높은 λ=1.0 선택", "별도 TCN-B 학습, 방법별 임계값 보정 및 최종 Test 평가"],
     results: ["측정값(xmeas) 결측률 20%·이상–결측 중첩률 50%에서 AUPRC는 Pair-control 0.4168 → Proposed 0.4637로 11.24% 높아졌습니다. 정상 결측 복원 MAE는 0.3861 → 0.3453으로 10.55% 줄었습니다.", "별도로 학습한 TCN-B로 평가했으며, MAE·중첩률 50% AUPRC·평균 fault Recall은 다섯 seed에서 같은 방향으로 개선됐습니다.", "TEP 고장 20종의 평균 Recall은 0.4972 → 0.5126으로 높아졌습니다. 유형별로는 17종에서 증가하고 3종에서 감소했으며, 정상 Test FAR은 0.91% → 0.94%로 소폭 증가했습니다."],
     limits: ["TEP 시뮬레이션과 xmeas 결측률 20%에서 검증했습니다. 다른 데이터와 결측 패턴에서의 성능은 추가 평가가 필요합니다.", "중첩률 100%에서는 주입한 이상 값이 모두 가려집니다. 이 조건의 AUPRC 차이만으로 이상 원값의 복원 여부를 판단하기 어렵습니다.", "Fault별 효과가 달랐고, 다섯 seed 결과에 별도의 유의성 검정을 적용하지 않았습니다."],
@@ -116,15 +117,15 @@ export const projects: Project[] = [
     ],
     slug: 'housing-price', category: 'DATA · MACHINE LEARNING', filters: ['ai','data'], title: '다세대주택 가격예측', subtitle: '거시경제 LSTM 특징을 결합한 XGBoost 가격 예측과 SHAP 분석',
     period: '2026.03 — 2026.06', team: '5인 팀 · 기계학습 수업', status: '완료', ongoing: false,
-    summary: '서울과 6개 광역시(부산·대구·인천·광주·대전·울산)의 다세대주택 실거래가 약 67만 건(2017–2025)을 대상으로, 거시경제 지표를 LSTM으로 압축해 개별 매물 변수와 함께 XGBoost에 입력하는 하이브리드 모델을 만들고 RNN·GRU·단일 모델과 비교했습니다.',
+    summary: '서울과 6개 광역시 다세대주택 실거래가 약 67만 건(2017–2025)에서, 거시경제 지표를 LSTM으로 압축해 매물 변수와 함께 XGBoost에 입력하는 하이브리드 모델을 만들고 RNN·GRU·단일 모델과 비교했습니다.',
     role: '제안 모델 초기 코드 · 비교 모델 실험 · 시각화 자료 · 논문 초안', tags: ['Python', 'LSTM', 'XGBoost', 'Optuna', 'SHAP'],
     outcome: '7개 도시 Test R² 평균 0.679 (단독 LSTM 0.509 · 단독 XGBoost 0.662) · 조별 평가 2위',
-    context: 'LSTM이 거시경제 시계열(환율·기준금리·주택가격지수, 12개월)에서 추출한 32차원 은닉 상태를 PCA로 3차원으로 줄이고, 개별 매물 변수 16개와 합쳐(총 19개) XGBoost로 실거래가를 예측하는 구조입니다. 두 모델의 예측값을 평균하는 앙상블과 달리, LSTM의 잠재 표현을 XGBoost의 입력 변수로 직접 넣었고 SHAP으로 변수별 기여도를 해석했습니다.',
+    context: 'LSTM이 거시경제 시계열(환율·기준금리·주택가격지수, 12개월)에서 추출한 32차원 은닉 상태를 PCA로 3차원으로 줄이고, 개별 매물 변수 16개와 합쳐(총 19개) XGBoost로 실거래가를 예측하는 구조입니다. LSTM의 잠재 표현을 XGBoost의 입력 변수로 직접 넣었고 SHAP으로 변수별 기여도를 해석했습니다.',
     responsibilities: ['제안 모델(LSTM→PCA→XGBoost)의 초기 코드 구현', 'RNN·GRU 하이브리드 비교 모델 구현: 시계열 인코더만 바꿔 같은 파이프라인으로 학습·평가', '단일 XGBoost(12개월 Lag 피처)·단일 LSTM(거시+매물 통합 시퀀스)과 하이브리드를 같은 데이터·시간순 6:2:2 분할로 비교하는 벤치마크 구현', '모델 구조도·전체 프로세스·Optuna 수렴·SHAP 결과 시각화 자료 제작', '논문 초안 작성과 발표 준비', '팀 구성이 바뀐 뒤 데이터 처리·모델 흐름을 팀원에게 설명하고 발표 자료를 함께 구성'],
     flow: ['거시경제 3변수 · 12개월 윈도우', 'LSTM 32차원 → PCA 3차원', '매물 변수 16개와 결합 (19개)', '도시별 XGBoost (Optuna 튜닝)', 'SHAP 분석'],
     results: ['7개 도시 Test R²에서 하이브리드는 단독 LSTM보다 모든 도시에서 높았고(도시 평균 0.679 vs 0.509), 단독 XGBoost보다는 7개 중 5개 도시에서 높았습니다(평균 0.679 vs 0.662).', '시계열 인코더를 LSTM·GRU로 바꿔 비교한 결과 우열이 도시별로 엇갈렸고, R² 차이는 대부분 0.01 내외였습니다.', 'SHAP 그룹별 분석에서 7개 도시 모두 기존 매물 변수의 기여가 가장 컸고, 거시경제(LSTM-PCA) 변수의 기여는 2.5~7.0%였습니다.', '수업 내 조별 평가 2위'],
-    limits: ['서울은 모든 모델에서 R²가 0.52 이하였고 예측 평균이 실제보다 낮은 과소 예측 경향이 있었습니다. 재건축·학군 등 서울 특유의 지역 변수는 반영하지 못했습니다.', '단독 XGBoost 대비 개선 폭은 작고 도시별로 다릅니다. 7개 도시에 같은 입력 변수와 구조를 적용해 도시별 맞춤 튜닝은 충분하지 않았습니다.', '비교 실험의 단일 LSTM은 계산 비용 때문에 학습 샘플 수를 제한했습니다.', '수업 프로젝트 결과이며 실제 시장 운용 성능은 검증하지 않았습니다.'],
-    learning: '구조를 하나씩 바꿔 같은 조건에서 비교하려면 데이터·분할·튜닝 조건을 맞춰야 한다는 점을 배웠습니다. 비교해 보니 하이브리드의 이점은 도시마다 달랐고, 서울처럼 지역 특성이 큰 도시는 모델 구조보다 변수 보강이 필요하다는 점을 확인했습니다.',
+    limits: ['서울은 모든 모델에서 R²가 0.52 이하였고 예측 평균이 실제보다 낮은 과소 예측 경향이 있었습니다. 재건축·학군 등 서울 특유의 지역 변수는 반영하지 못했습니다.', '단독 XGBoost 대비 개선 폭은 작고 도시별로 다릅니다. 7개 도시에 같은 입력 변수와 구조를 적용해 도시별 지역 변수 보강은 충분하지 않았습니다.', '비교 실험의 단일 LSTM은 계산 비용 때문에 학습 샘플 수를 제한했습니다.', '수업 프로젝트 결과이며 실제 시장 운용 성능은 검증하지 않았습니다.'],
+    learning: '구조를 하나씩 바꿔 같은 조건에서 비교하려면 데이터·분할 기준을 맞춰야 한다는 점을 배웠습니다. 비교해 보니 하이브리드의 이점은 도시마다 달랐고, 서울처럼 지역 특성이 큰 도시는 모델 구조보다 변수 보강이 필요하다는 점을 확인했습니다.',
   },
 ];
 // Evidence checked against public repositories. Dates below identify recorded work,
@@ -156,9 +157,9 @@ export const teamsync: Project = {
     '자체 테스트: Python 27개 · Vitest 6개, 타입 검사·빌드·Chromium 동작 검증 통과',
   ],
   limits:[
-    '테스트 PR 12건을 gpt-4o-mini로 1회 평가한 결과로, 실제 코드 리뷰 정확도를 대표하지는 않습니다.',
+    '테스트 PR 12건을 gpt-4o-mini로 1회 평가한 결과입니다. 실제 저장소 PR에서의 검증은 후속 과제입니다.',
     '생성 테스트의 기대값 오류와 오탐이 남아 있어 프롬프트 개선 후 재평가가 필요합니다.',
-    '대시보드는 JSON Import 방식의 로컬 화면입니다. 실시간 API·DB 연동, 외부 배포, 자동 병합·테스트 자동 커밋은 구현하지 않았습니다. 신뢰할 수 있는 동일 저장소 PR을 전제로 합니다.',
+    '대시보드는 JSON Import 방식의 로컬 화면입니다. 실시간 연동·외부 배포·자동 병합은 범위에 두지 않았고, 신뢰할 수 있는 동일 저장소 PR을 전제로 합니다.',
   ],
   learning:'리뷰 지적, 코멘트 게시 위치, 생성 테스트의 버그 검출을 따로 평가했습니다. 같은 테스트를 버그·수정 두 버전에 실행해 비교 기준을 고정하고, 기대값 오류와 오탐은 다음 개선 과제로 분리했습니다.',
   visuals:[{kind:'screenshot',src:'../../media/teamsync-dashboard.png',alt:'TeamSync React 대시보드의 익명화된 평가 데이터: 12개 PR 목록, 상태·검색·평가 메뉴',caption:'TeamSync 대시보드 (로컬 실행 화면, 익명화한 평가 데이터). FAILED는 검사 상태까지 반영하며 분석 성공 여부와는 별개입니다.',width:1440,height:1681}],
@@ -195,16 +196,14 @@ export const planner: Project = {
     '로그인 여부·세션 만료·저장 실패를 구분하고, 충돌 시 최신 데이터 확인 후 재시도하도록 UI 안내',
   ],
   results:[
-    '자연어 입력을 일정으로 추출하고, 사용자가 검수·수정해 확정하는 흐름을 구현했습니다.',
-    '닉네임 기반 로그인·쿠키 세션과 사용자별 프로필 저장을 구현했습니다.',
-    'SQLite·PostgreSQL 두 DB 어댑터에서 revision 조건부 갱신과 HTTP 409 충돌 응답을 구현했습니다.',
-    '2026.09.12 로컬 배포 → 09.19 Vercel 배포',
+    '여러 탭에서 같은 데이터를 수정하면 revision 불일치를 HTTP 409로 감지하고, 최신 데이터를 확인한 뒤 다시 저장하도록 안내합니다.',
+    '2026.09.19 Vercel 배포',
   ],
   limits:[
-    '일반 사용자 로그인은 닉네임 기반으로, 강한 본인 인증은 제공하지 않습니다.',
+    '로그인은 닉네임 방식이며, 강한 본인 인증은 다음 개선 과제입니다.',
     '인증·API·DB 자동 테스트와 CI는 아직 보강하지 못했습니다.',
   ],
-  learning:'로컬 서버와 서버리스 함수의 요청 어댑터를 나누고 공통 로직을 재사용했습니다. 저장 시 revision을 검사해 다중 탭의 변경 충돌을 드러내고 사용자가 다음 동작을 선택할 수 있도록 구성했습니다.',
+  learning:'로컬 서버와 서버리스 함수는 요청 처리 방식이 달라, 공통 로직과 어댑터를 나눠야 한다는 점을 배웠습니다. 다중 탭 충돌은 숨기기보다 드러내서 사용자가 선택하게 하는 편이 데이터 손실을 막는다는 점도 확인했습니다.',
   links:[{label:'View GitHub',url:'https://github.com/solw29/adhd-planner'},{label:'Live Demo',url:'https://adhd-planner-five.vercel.app/'}],
 };
 // One ordered collection drives card numbering, HTML routes and previous/next links.

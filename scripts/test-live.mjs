@@ -77,7 +77,7 @@ try {
     assert.equal(await page.locator('.project-card').count(), projects.length);
     assert.deepEqual(await page.locator('.project-card').evaluateAll(cards=>cards.map(c=>c.dataset.project)),requiredOrder);
     assert.equal(await page.locator('.tech-category').count(),5);
-    assert((await page.locator('.hero-description').innerText()).includes('필요한 기능을 직접 구현합니다. 웹 서비스에 외부 API와 AI 모델을 연결하고, 데이터로 결과를 검증합니다.'));
+    assert((await page.locator('.hero-description').innerText()).includes('웹 서비스에 외부 API와 AI 모델을 연결해, 필요한 기능을 직접 구현합니다.'));
     assert((await page.locator('.hero-description').innerText()).includes(profile.introduction));
     assert.equal(await page.locator('.about-lead').innerText(),'웹 서비스와 AI 자동화 도구를 직접 만들고, 데이터·AI 모델 실험으로 결과를 검증해 왔습니다.');
     assert.equal(await page.locator('#how-i-work-title').innerText(),'How I Work.');
@@ -97,7 +97,7 @@ try {
     assert.equal(await page.locator('.card-teamsync-ai img').getAttribute('src'),'./media/teamsync-dashboard.png');
     const anomaly=page.locator('.card-anomaly-detection');
     assert.equal(await anomaly.locator('img').getAttribute('src'),'./results/anomaly/auprc-overlap-5seeds.png');
-    for(const value of ['11.24%','10.55%','팀 TensorFlow 5개 seed 최종 평가 완료'])assert((await anomaly.innerText()).includes(value));
+    for(const value of ['11.24%','10.55%','5개 seed 최종 평가 완료'])assert((await anomaly.innerText()).includes(value));
     assert(!(await anomaly.innerText()).includes('PyTorch'));
     assert.equal(await anomaly.locator('a[download]').getAttribute('href'),'./results/anomaly/team-tensorflow-5seeds-summary.zip');
   });
@@ -216,7 +216,7 @@ try {
         assert(!result.includes('0.5861'));assert(!result.includes('16.6%'));
         assert(result.includes('17개'));assert(result.includes('3개'));assert(result.includes('0.91%에서 0.94%'));
         assert((await page.locator('#role').innerText()).includes('팀장'));
-        assert((await page.locator('.project-meta').innerText()).includes('팀 TensorFlow 5개 seed 최종 평가 완료'));
+        assert((await page.locator('.project-meta').innerText()).includes('5개 seed 최종 평가 완료'));
         for(const file of ['auprc-overlap-5seeds.png','fault-recall-delta-5seeds.png']){
           const image=page.locator(`.experiment-evidence img[src$="${file}"]`);await image.scrollIntoViewIfNeeded();
           assert(await image.evaluate(async el=>{await el.decode();return el.naturalWidth===1440}));
