@@ -87,8 +87,8 @@ export const projects: Project[] = [
     learning: '답변 생성보다 앞 단계인 근거 상태 분류의 정확도가 전체 품질을 좌우한다는 점을 확인했고, 다음 개선 대상을 분류기로 좁혔습니다.',
   },
   {
-    visuals: [{"kind": "diagram", "src": "../../media/brits-training-design.png", "alt": "같은 사전학습 BRITS에서 두 방법이 분기하며 Proposed에만 고정 Teacher TCN-A 기반의 이상 신호 감쇠 손실을 추가하는 구조.", "caption": "같은 BRITS 체크포인트에서 Pair-control과 Proposed를 학습하고, Proposed에만 고정 Teacher TCN-A 기반의 이상 신호 감쇠 손실을 추가했습니다. 최종 평가는 별도로 학습한 TCN-B에서 수행했습니다.", "width": 1672, "height": 941}],
-    architecture: {"src": "../../media/brits-architecture-overview.png", "alt": "전체 구조도: ① 정상 데이터로 BRITS 사전학습, ② 정상–이상 쌍과 같은 결측 마스크로 추가학습하며 동결 TCN-A의 점수 비교(g_imp < 0.8·g_full)에 따라 손실 L_att를 BRITS에만 역전파, ③ 별도로 학습한 TCN-B로 MAE·AUPRC·Recall·FAR 독립 평가", "caption": "팀 발표 자료(5쪽)의 전체 구조도입니다. 사전학습 체크포인트에서 두 방법이 출발하고, 이상 보존 추가학습에서는 동결 TCN-A의 기울기만 BRITS로 전달하며, 최종 평가는 별도 학습한 TCN-B가 맡습니다.", "width": 3400, "height": 1300},
+    visuals: [{"kind": "diagram", "src": "../../media/brits-architecture-overview.png", "alt": "전체 구조도: ① 정상 데이터로 BRITS 사전학습, ② 정상–이상 쌍과 같은 결측 마스크로 추가학습하며 동결 TCN-A의 점수 비교(g_imp < 0.8·g_full)에 따라 손실 L_att를 BRITS에만 역전파, ③ 별도로 학습한 TCN-B로 MAE·AUPRC·Recall·FAR 독립 평가", "caption": "팀 발표 자료(5쪽)의 전체 구조도입니다. 사전학습 체크포인트에서 두 방법이 출발하고, 이상 보존 추가학습에서는 동결 TCN-A의 기울기만 BRITS로 전달하며, 최종 평가는 별도 학습한 TCN-B가 맡습니다.", "width": 3400, "height": 1300}],
+    architecture: {"src": "../../media/brits-training-design.png", "alt": "같은 사전학습 BRITS에서 두 방법이 분기하며 Proposed에만 고정 Teacher TCN-A 기반의 이상 신호 감쇠 손실을 추가하는 구조.", "caption": "같은 BRITS 체크포인트에서 Pair-control과 Proposed를 학습하고, Proposed에만 고정 Teacher TCN-A 기반의 이상 신호 감쇠 손실을 추가했습니다. 최종 평가는 별도로 학습한 TCN-B에서 수행했습니다.", "width": 1672, "height": 941},
     slug: "anomaly-detection",
     category: "RESEARCH · DEEP LEARNING",
     filters: ["ai", "data"],
