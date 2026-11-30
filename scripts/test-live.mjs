@@ -73,7 +73,7 @@ try {
   await go('/'); await page.waitForTimeout(1100);
   await check('Hero and technology tags', async () => {
     assert((await page.locator('h1').innerText()).includes('CHUNG'));
-    assert.deepEqual(await page.locator('#skills .stack-row .tags span').allTextContents(), ['Python','TypeScript','JavaScript','React','Node.js','Vite','Tailwind CSS','PostgreSQL','SQLite','OpenAI API','Claude Sonnet API','Hugging Face Transformers','TensorFlow','scikit-learn','XGBoost','Git','GitHub','GitHub Actions','pytest','Vercel']);
+    assert.deepEqual(await page.locator('#skills .stack-row .tags span').allTextContents(), ['Python','TypeScript','JavaScript','React','Node.js','Vite','Tailwind CSS','PostgreSQL','SQLite','OpenAI API','Hugging Face Transformers','TensorFlow','scikit-learn','XGBoost','Git','GitHub','GitHub Actions','pytest','Vercel']);
     assert.equal(await page.locator('.project-card').count(), projects.length);
     assert.deepEqual(await page.locator('.project-card').evaluateAll(cards=>cards.map(c=>c.dataset.project)),requiredOrder);
     assert.equal(await page.locator('#skills .stack-row').count(),5);

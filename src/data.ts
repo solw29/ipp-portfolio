@@ -35,8 +35,8 @@ export const experience: Project = {
   period:'2026.07 — 2026.11', team:'5인 팀 · AI상상그라운드 상상챌린지',
   status:'최종 MVP · 팀 평가 정리', ongoing:false,
   summary:'유류 영수증에서 AI로 값을 추출하고, 규칙 검증과 관리자 승인을 거쳐 탄소배출량(Scope 1·2)을 산정하는 웹 MVP입니다. 이상 점검은 별도 통계 기능으로 제공합니다.',
-  cardTags:['TypeScript','Vite','Tailwind CSS','Claude Sonnet API'],
-  role:'추출값 검토·승인 화면 구현 · 문서 인식 API 연동', tags:['TypeScript','Vite','Tailwind CSS','Claude Sonnet API'],
+  cardTags:['TypeScript','Vite','Tailwind CSS'],
+  role:'추출값 검토·승인 화면 구현 · 문서 인식 API 연동', tags:['TypeScript','Vite','Tailwind CSS'],
   outcome:`팀 평가: 영수증 필드 추출 F1 ${scopionResults.receipt.f1}%(실제 영수증 ${scopionResults.receipt.documents}장) · 이상 점검 F1 ${scopionResults.simulation.methods[0].f1}%(합성 시뮬레이션)`,
   context:"자동차부품 중소기업은 원청에 제출할 탄소배출량(Scope 1·2: 연료 직접 연소와 구매 전력 사용에 따른 배출)을 산정하기 위해 유류 영수증과 에너지 고지서의 사용량을 수집·정리해야 합니다. 특히 유류 영수증은 주유할 때마다 발생해 자료 누락과 수기 입력 오류의 위험이 높습니다.\n\n팀은 자동차부품 기업 50개사를 대상으로 콜드콜을 진행하고, 실무자 및 ESG 전문가 자문을 통해 자료 수집·정리 과정의 병목을 확인했습니다.\n\n이를 바탕으로 구현·검증 범위를 유류 영수증 중심으로 좁히고, AI 필드 인식과 규칙·통계 기반 점검을 결합한 Scope 1·2 자료 관리 웹 MVP를 개발했습니다.",
   responsibilities:[
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     tags: ["Python", "TensorFlow", "Keras", "BRITS", "TCN"],
     outcome: "5회 반복(TensorFlow 구현) · 중첩률 50% AUPRC 상대 +11.24% · 정상 복원 MAE −10.55%",
     context: "결측 복원 모델이 이상 구간의 빈값을 정상 패턴에 가깝게 채우면 후속 탐지기가 이상을 구분할 단서가 약해질 수 있습니다. 정상 데이터의 복원 오차와 복원 후 이상 탐지 성능을 함께 평가하고, 정상–합성 이상 쌍으로 이상 정보의 손실을 통제해 비교했습니다.",
-    responsibilities: ["4인 팀장으로 연구 가설, TEP 데이터 분할, 대조군 및 평가 기준을 설계했습니다.", "팀 실험의 평가 코드, 5개 seed 실행 결과 검증, 최종 결과 정리와 보고서 작성을 담당했습니다.", "전처리부터 학습·평가까지 예비실험을 구현해 팀에 실험 흐름을 공유했습니다. 예비실험은 5개 seed 중 3개로 진행했고, 아래 최종 성능은 팀의 TensorFlow 구현 결과입니다.", "팀이 TensorFlow로 구현한 BRITS·TCN 학습 코드와 데이터 파이프라인을 검토했습니다."],
+    responsibilities: ["4인 팀장으로 연구 가설, TEP 데이터 분할, 대조군 및 평가 기준을 설계했습니다.", "독립 평가기 TCN-B와 평가 코드를 구현하고, 5개 seed 실행 결과 검증, 최종 결과 정리와 보고서 작성을 담당했습니다.", "전처리부터 학습·평가까지 예비실험을 직접 구현해 팀에 공유했고, 팀원들이 이를 기반으로 TensorFlow 코드를 작성했습니다. 예비실험은 5개 seed 중 3개로 진행했으며, 아래 최종 성능은 팀의 TensorFlow 구현 결과입니다.", "팀이 TensorFlow로 구현한 BRITS·TCN 학습 코드와 데이터 파이프라인을 검토했습니다."],
     flow: ["TEP 정상 데이터의 run 단위 분할과 Train 기준 표준화", "Spike·Step·Drift 주입 및 정상–합성 이상 쌍에 동일 결측 마스크 적용", "BRITS 사전학습과 Teacher TCN-A 학습·동결", "같은 체크포인트에서 Pair-control과 Proposed 추가 학습", "검증 MAE 증가 5% 이내에서 Teacher TCN-A AUPRC가 가장 높은 λ=1.0 선택", "별도 TCN-B 학습, 방법별 임계값 보정 및 최종 Test 평가"],
     results: ["측정값(xmeas) 결측률 20%·이상–결측 중첩률 50%에서 AUPRC는 Pair-control 0.4168 → Proposed 0.4637로 11.24% 높아졌습니다. 정상 결측 복원 MAE는 0.3861 → 0.3453으로 10.55% 줄었습니다.", "별도로 학습한 TCN-B로 평가했으며, MAE·중첩률 50% AUPRC·평균 fault Recall은 다섯 seed에서 같은 방향으로 개선됐습니다.", "TEP 고장 20종의 평균 Recall은 0.4972 → 0.5126으로 높아졌습니다. 유형별로는 17종에서 증가하고 3종에서 감소했으며, 정상 Test FAR은 0.91% → 0.94%로 소폭 증가했습니다."],
     limits: ["TEP 시뮬레이션과 xmeas 결측률 20%에서 검증했습니다. 다른 데이터와 결측 패턴에서의 성능은 추가 평가가 필요합니다.", "중첩률 100%에서는 주입한 이상 값이 모두 가려집니다. 이 조건의 AUPRC 차이만으로 이상 원값의 복원 여부를 판단하기 어렵습니다.", "Fault별 효과가 달랐고, 다섯 seed 결과에 별도의 유의성 검정을 적용하지 않았습니다."],
@@ -215,6 +215,6 @@ export const skillGroups: {title:string; subtitle:string; skills:Skill[]}[] = [
   {title:'Languages',subtitle:'',skills:[{name:'Python'},{name:'TypeScript'},{name:'JavaScript'}]},
   {title:'Web',subtitle:'',skills:[{name:'React'},{name:'Node.js'},{name:'Vite'},{name:'Tailwind CSS'}]},
   {title:'DB',subtitle:'',skills:[{name:'PostgreSQL'},{name:'SQLite'}]},
-  {title:'AI & Data',subtitle:'',skills:[{name:'OpenAI API'},{name:'Claude Sonnet API'},{name:'Hugging Face Transformers'},{name:'TensorFlow'},{name:'scikit-learn'},{name:'XGBoost'}]},
+  {title:'AI & Data',subtitle:'',skills:[{name:'OpenAI API'},{name:'Hugging Face Transformers'},{name:'TensorFlow'},{name:'scikit-learn'},{name:'XGBoost'}]},
   {title:'Development Tools',subtitle:'',skills:[{name:'Git'},{name:'GitHub'},{name:'GitHub Actions'},{name:'pytest'},{name:'Vercel'}]},
 ];
