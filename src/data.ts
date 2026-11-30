@@ -14,13 +14,14 @@ export const projectFilters = [
   {key:'all',label:'All'}, {key:'ai',label:'AI / ML'}, {key:'data',label:'Data'},
   {key:'web',label:'Web'}, {key:'automation',label:'Automation / DevTools'},
 ] as const;
+export type ThemedFigure = {src: string; srcLight: string; alt: string; caption: string; width: number; height: number};
 export type ProjectCategory = Exclude<typeof projectFilters[number]['key'], 'all'>;
 export interface Project {
   slug: string; number?: string; category: string; filters: ProjectCategory[]; title: string; subtitle: string;
   cardTags?: string[];
   engineering?: string[];
   demo?: {src: string; poster?: string; caption: string; description: string};
-  architecture?: {src: string; alt: string; caption: string; width: number; height: number};
+  architecture?: ThemedFigure; pipeline?: ThemedFigure; resultFigure?: ThemedFigure;
   period: string; team: string; status: string; ongoing: boolean;
   summary: string; role: string; tags: string[]; outcome: string;
   context: string; responsibilities: string[]; flow: string[];
@@ -88,7 +89,9 @@ export const projects: Project[] = [
   },
   {
     visuals: [{"kind": "diagram", "src": "../../media/brits-architecture-overview.png", "alt": "전체 구조도: ① 정상 데이터로 BRITS 사전학습, ② 정상–이상 쌍과 같은 결측 마스크로 추가학습하며 동결 TCN-A의 점수 비교(g_imp < 0.8·g_full)에 따라 손실 L_att를 BRITS에만 역전파, ③ 별도로 학습한 TCN-B로 MAE·AUPRC·Recall·FAR 독립 평가", "caption": "팀 발표 자료(5쪽)의 전체 구조도입니다. 사전학습 체크포인트에서 두 방법이 출발하고, 이상 보존 추가학습에서는 동결 TCN-A의 기울기만 BRITS로 전달하며, 최종 평가는 별도 학습한 TCN-B가 맡습니다.", "width": 3400, "height": 1300}],
-    architecture: {"src": "../../media/brits-training-design.png", "alt": "같은 사전학습 BRITS에서 두 방법이 분기하며 Proposed에만 고정 Teacher TCN-A 기반의 이상 신호 감쇠 손실을 추가하는 구조.", "caption": "같은 BRITS 체크포인트에서 Pair-control과 Proposed를 학습하고, Proposed에만 고정 Teacher TCN-A 기반의 이상 신호 감쇠 손실을 추가했습니다. 최종 평가는 별도로 학습한 TCN-B에서 수행했습니다.", "width": 1672, "height": 941},
+    pipeline: {src: "../../media/dl-pipeline-dark.png", srcLight: "../../media/dl-pipeline-light.png", alt: "전체 실험 구조: TEP 정상 학습 500개 run을 Train 300·Validation 100·Evaluator Pool 100으로 분할하고, 모델 학습과 λ 선택, 독립 평가기 TCN-B 설정, 5개 비교 방법의 최종 Test 평가로 이어지는 4단계 흐름도.", caption: "그림 1. 전체 실험 구조. 정상 학습 500개 run을 run 단위로 나누고, Evaluator Pool 100개 중 80개로 독립 평가기 TCN-B를 학습, 20개로 방법별 임계값을 보정한 뒤 5개 비교 방법을 같은 Test 데이터로 평가합니다.", width: 1600, height: 2400},
+    architecture: {src: "../../media/dl-loss-design-dark.png", srcLight: "../../media/dl-loss-design-light.png", alt: "손실 설계: 정상–합성 이상 쌍을 같은 결측 마스크로 복원하고, 고정된 Teacher TCN-A의 복원 전·후 점수(g_full, g_imp)로 L_att를 구해 L_proposed = L_pair + λL_att로 BRITS를 학습하는 구조.", caption: "그림 2. 손실 설계. 같은 마스크로 복원한 정상–합성 이상 쌍에 대해 동결된 Teacher TCN-A가 복원 전·후 점수를 비교하고, 그 차이로 만든 L_att를 쌍 복원 손실 L_pair에 λ만큼 더해 Proposed BRITS를 학습합니다.", width: 1500, height: 1140},
+    resultFigure: {src: "../../media/dl-seed-results-dark.png", srcLight: "../../media/dl-seed-results-light.png", alt: "Pair-control 대비 Proposed의 5개 seed 결과: 정상 데이터 MAE 0.386에서 0.345, 중첩률 50% AUPRC 0.417에서 0.464, TEP fault Recall 0.497에서 0.513으로 세 지표 모두 5개 seed에서 개선.", caption: "그림 3. seed(11, 22, 33, 44, 55)별 Pair-control 대비 Proposed 결과(팀 TensorFlow 구현). 얇은 선은 seed별, 굵은 선은 5개 seed 평균이며 세 지표 모두 다섯 seed에서 같은 방향으로 개선됐습니다.", width: 3554, height: 1324},
     slug: "anomaly-detection",
     category: "RESEARCH · DEEP LEARNING",
     filters: ["ai", "data"],
