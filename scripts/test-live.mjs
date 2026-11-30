@@ -203,6 +203,9 @@ try {
         assert.equal(await page.locator('.project-links a').count(),2);
       }
       if (slug === 'anomaly-detection') {
+        assert.equal(await page.getByRole('link',{name:'Presentation Slides ↗'}).count(),1);
+        const slides=await page.request.get(`${base}/documents/dl-anomaly-presentation.pdf`);
+        assert.equal(slides.status(),200);assert((await slides.body()).subarray(0,5).toString()==='%PDF-');
         const table=await page.locator('.experiment-evidence table').first().innerText();
         for(const value of ['0.4168 ± 0.0055','0.4637 ± 0.0088','0.3453 ± 0.0020','0.5126 ± 0.0328','0.0094 ± 0.0010'])assert(table.includes(value),`Missing final team metric: ${value}`);
         const result=await page.locator('#results').innerText();
