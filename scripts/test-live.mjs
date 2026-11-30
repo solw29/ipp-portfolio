@@ -244,7 +244,7 @@ try {
         assert((await page.locator('.scopion-evaluation').innerText()).includes('92%'));
         assert((await page.locator('.scopion-evaluation').innerText()).includes('73%'));
         assert((await page.locator('.scopion-workflow-notes').innerText()).includes('승인 로직에 자동 반영되지 않습니다'));
-        assert((await page.locator('.scopion-contribution-note').innerText()).includes('개인 담당과 팀 범위'));
+        assert((await page.locator('.scopion-contribution-note').innerText()).includes('팀이 함께 만든 범위'));
         for(const image of await page.locator('.scopion-materials img').all()){
           await image.scrollIntoViewIfNeeded();assert(await image.evaluate(async el=>{await el.decode();return el.naturalWidth>0;}));
         }
