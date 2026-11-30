@@ -204,6 +204,7 @@ try {
       }
       if (slug === 'anomaly-detection') {
         assert.equal(await page.getByRole('link',{name:'Presentation Slides ↗'}).count(),1);
+        assert.equal(await page.locator('#media .slide-previews img').count(),6);
         const slides=await page.request.get(`${base}/documents/dl-anomaly-presentation.pdf`);
         assert.equal(slides.status(),200);assert((await slides.body()).subarray(0,5).toString()==='%PDF-');
         const table=await page.locator('.experiment-evidence table').first().innerText();

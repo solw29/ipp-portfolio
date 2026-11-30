@@ -44,6 +44,18 @@ export function projectMedia(slug: string, base: string) {
   ];
   return `<section class="project-media research-media" id="media" aria-label="ACK 2026 발표 포스터와 논문"><div><span class="eyebrow">ACK 2026 · RESEARCH MATERIALS</span><h2>포스터와 논문으로 보는 연구</h2><p>상충·불충분한 상품정보를 다룬 신뢰성 인지 RAG 연구의 실제 발표 자료입니다. 각 자료를 선택하면 원본 PDF가 새 창에서 열립니다.</p></div><div class="research-documents">${documents.map(d=>`<article class="research-document-card"><div class="research-document-header"><span class="eyebrow">${d.label}</span><h3>${d.title}</h3></div><figure><a class="research-document-preview" href="${base}documents/${d.pdf}" target="_blank" rel="noopener noreferrer" aria-label="${d.title} 원본 PDF 새 창에서 보기"><img src="${base}media/${d.preview}" alt="${e(d.alt)}" width="${d.width}" height="${d.height}" loading="lazy"></a><figcaption>${d.caption}</figcaption></figure><div class="research-document-actions"><a class="text-link" href="${base}documents/${d.pdf}" target="_blank" rel="noopener noreferrer">${d.title} PDF 보기 ↗</a><a class="text-link" href="${base}documents/${d.pdf}" download>${d.title} 다운로드 ↓</a></div></article>`).join('')}</div></section>`;
  }
+ if (slug==='anomaly-detection') {
+  const pdf=`${base}documents/dl-anomaly-presentation.pdf`;
+  const slides=[
+   {page:1,title:'표지',alt:'발표자료 표지: 이상 신호를 보존하는 결측 복원'},
+   {page:3,title:'01 문제 정의 · 결측 복원 과정에서 약해지는 이상 신호',alt:'발표자료 3쪽: 결측 복원 후 정상처럼 평평해지는 이상 신호와 본 연구의 질문'},
+   {page:5,title:'03 연구 설계 · 이상 신호 감쇠를 측정하는 실험 설계',alt:'발표자료 5쪽: 정상 window에 합성 이상을 주입하고 이상–결측 중첩률 0·50·100%로 비교하는 실험 설계'},
+   {page:6,title:'04 아키텍처 ① · BRITS 복원기와 고정된 TCN-A 탐지기',alt:'발표자료 6쪽: 사전학습, 이상 보존 추가학습, 독립 평가의 3단계 전체 구조'},
+   {page:7,title:'04 아키텍처 ② · 이상 신호 감쇠 손실 L_att',alt:'발표자료 7쪽: 복원 전후 분리도와 목표값을 비교하는 이상 신호 감쇠 손실 L_att'},
+   {page:9,title:'06 실험 결과 ① · 복원 정확도 유지와 가려진 이상의 탐지 성능',alt:'발표자료 9쪽: 복원 오차 MAE와 중첩률별 AUPRC 비교 막대그래프'},
+  ];
+  return `<section class="project-media research-media" id="media" aria-label="딥러닝 발표자료"><div><span class="eyebrow">DEEP LEARNING · PRESENTATION</span><h2>발표자료</h2><p>7분 발표용 21쪽 자료(본문 12쪽 + 별첨 9쪽)입니다. 팀원 이름은 가리고 6조 표기만 남긴 공개용 사본입니다. 각 장을 선택하면 해당 쪽이 PDF로 열립니다.</p></div><div class="slide-previews">${slides.map(s=>`<figure><a class="research-document-preview" href="${pdf}#page=${s.page}" target="_blank" rel="noopener noreferrer" aria-label="발표자료 ${s.page}쪽 새 창에서 보기"><img src="${base}media/dl-presentation-p${String(s.page).padStart(2,'0')}.png" alt="${e(s.alt)}" width="1152" height="648" loading="lazy"></a><figcaption>${s.page}쪽 · ${e(s.title)}</figcaption></figure>`).join('')}</div><div class="research-document-actions"><a class="text-link" href="${pdf}" target="_blank" rel="noopener noreferrer">발표자료 PDF 새 창에서 보기 ↗</a><a class="text-link" href="${pdf}" download>발표자료 다운로드 ↓</a></div></section>`;
+ }
 
  return '';
 }
