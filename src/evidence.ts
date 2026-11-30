@@ -15,7 +15,7 @@ export function experimentEvidence(base: string) {
  const decreased=results.faults.filter(row=>Number(row.proposed_minus_pair_control)<0).length;
  const figure=(file:string,alt:string,caption:string,height:number)=>`<figure class="result-figure"><a href="${base}results/anomaly/${file}" download><img src="${base}results/anomaly/${file}" alt="${e(alt)}" loading="lazy" width="1440" height="${height}"></a><figcaption>${e(caption)}</figcaption></figure>`;
  return `<div class="experiment-evidence" id="experiment-results">
- <div class="evidence-heading"><span class="eyebrow">TEAM TENSORFLOW EXPERIMENT · 5 SEEDS</span><h3>팀 TensorFlow 최종 실험 · 5개 seed</h3><p>TEP · xmeas 결측률 20% · seed ${results.seeds.join(', ')}. 표는 seed 간 평균 ± 표본 표준편차입니다. 개선율과 차이는 반올림 전 수치로 계산했습니다.<br>비교 대상: 이상 보존 손실을 추가하지 않은 Pair-control. 최종 탐지 평가는 별도로 학습한 TCN-B를 사용했습니다. 합성 이상 AUPRC는 각 seed 안에서 Spike·Step·Drift를 동일 가중 평균했습니다.</p></div>
+ <div class="evidence-heading"><span class="eyebrow">FINAL EXPERIMENT · 5 SEEDS</span><h3>최종 실험 · 5개 seed</h3><p>TEP · xmeas 결측률 20% · seed ${results.seeds.join(', ')}. 표는 seed 간 평균 ± 표본 표준편차입니다. 개선율과 차이는 반올림 전 수치로 계산했습니다.<br>비교 대상: 이상 보존 손실을 추가하지 않은 Pair-control. 최종 탐지 평가는 별도로 학습한 TCN-B를 사용했습니다. 합성 이상 AUPRC는 각 seed 안에서 Spike·Step·Drift를 동일 가중 평균했습니다.</p></div>
  ${figure('auprc-overlap-5seeds.png','팀 TensorFlow 5개 seed의 중첩률 0·50·100%별 Pair-control과 Proposed AUPRC 비교. 중첩률 50%에서 0.4168에서 0.4637로 증가했습니다.','팀 TensorFlow 최종 평가 5회 결과. 오차 막대는 seed 간 표본 표준편차입니다. 전체 xmeas 결측률은 20%로 유지했습니다.',876)}
  <div class="table-scroll" tabindex="0" role="region" aria-label="팀 TensorFlow 최종 성능 비교표"><table><caption>팀 최종 평가 · 5개 seed의 평균 ± 표본 표준편차</caption><thead><tr><th scope="col">지표</th><th scope="col">Pair-control</th><th scope="col">Proposed</th></tr></thead><tbody>
  <tr><th scope="row">합성 이상 AUPRC · 중첩률 50% ↑</th><td>${range(pair.auprc_mean,pair.auprc_sample_sd)}</td><td><strong>${range(proposed.auprc_mean,proposed.auprc_sample_sd)}</strong></td></tr>
@@ -34,7 +34,7 @@ export function projectMedia(slug: string, base: string) {
  const project=allProjects.find(p=>p.slug===slug);
  if(project?.demo){
   const d=project.demo;
-  return `<section class="project-media" id="media" aria-label="${e(project.title)} 시연 영상"><div><span class="eyebrow">DEMO / LOCAL RECORDING</span><h2>대시보드 시연</h2><p>${e(d.description)}</p></div><figure><video controls playsinline preload="metadata" ${d.poster?`poster="${e(d.poster)}"`:''} aria-label="${e(project.title)} 저장소 제공 무음 시연 영상"><source src="${e(d.src)}" type="video/mp4">아래 링크에서 영상 파일을 내려받을 수 있습니다.</video><figcaption>${e(d.caption)}</figcaption></figure><a class="text-link" href="${e(d.src)}" download>Demo Video 내려받기 ↓</a></section>`;
+  return `<section class="project-media" id="media" aria-label="${e(project.title)} 시연 영상"><div><span class="eyebrow">DEMO VIDEO</span><h2>TeamSync 시연</h2><p>${e(d.description)}</p></div><figure><video controls playsinline preload="metadata" ${d.poster?`poster="${e(d.poster)}"`:''} aria-label="${e(project.title)} 저장소 제공 무음 시연 영상"><source src="${e(d.src)}" type="video/mp4">아래 링크에서 영상 파일을 내려받을 수 있습니다.</video><figcaption>${e(d.caption)}</figcaption></figure><a class="text-link" href="${e(d.src)}" download>Demo Video 내려받기 ↓</a></section>`;
  }
  if (slug==='scopion') return scopionMaterials(base);
  if (slug==='shopping-qa') {

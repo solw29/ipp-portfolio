@@ -71,19 +71,19 @@ try {
     return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0);
   });
   await go('/'); await page.waitForTimeout(1100);
-  await check('Hero and exact 14 technology cards', async () => {
+  await check('Hero and technology tags', async () => {
     assert((await page.locator('h1').innerText()).includes('CHUNG'));
-    assert.deepEqual(await page.locator('#skills .skill-name').allTextContents(), ['Python','C','Java','TypeScript','JSP','Vite','Tailwind CSS','Oracle Database','MySQL','TensorFlow','Hugging Face Transformers','Linux','Git','GitHub']);
+    assert.deepEqual(await page.locator('#skills .stack-row .tags span').allTextContents(), ['Python','TypeScript','JavaScript','React','Node.js','Vite','Tailwind CSS','PostgreSQL','SQLite','OpenAI API','Claude Sonnet API','Hugging Face Transformers','TensorFlow','scikit-learn','XGBoost','Git','GitHub','GitHub Actions','pytest','Vercel']);
     assert.equal(await page.locator('.project-card').count(), projects.length);
     assert.deepEqual(await page.locator('.project-card').evaluateAll(cards=>cards.map(c=>c.dataset.project)),requiredOrder);
-    assert.equal(await page.locator('.tech-category').count(),5);
+    assert.equal(await page.locator('#skills .stack-row').count(),5);
     assert((await page.locator('.hero-description').innerText()).includes('웹 서비스에 외부 API와 AI 모델을 연결해, 필요한 기능을 직접 구현합니다.'));
     assert((await page.locator('.hero-description').innerText()).includes(profile.introduction));
     assert.equal(await page.locator('.about-lead').innerText(),'웹 서비스와 AI 자동화 도구를 직접 만들고, 데이터·AI 모델 실험으로 결과를 검증해 왔습니다.');
     assert.equal(await page.locator('#how-i-work-title').innerText(),'How I Work.');
     assert.equal(await page.locator('.work-principles article').count(),3);
-    assert.equal(await page.locator('#tech-group-2').innerText(),'DB');
-    assert.equal(await page.locator('#tech-group-2').locator('..').locator('p').count(),0);
+    assert.equal(await page.locator('#stack-2').innerText(),'DB');
+    assert.equal(await page.locator('#stack-2').locator('..').locator('p').count(),0);
     assert.equal(await page.locator('.hero-target').count(),0);
     for(const p of projects){
       const card=page.locator(`[data-project="${p.slug}"]`);
@@ -101,18 +101,11 @@ try {
     assert(!(await anomaly.innerText()).includes('PyTorch'));
     assert.equal(await anomaly.locator('a[download]').getAttribute('href'),'./results/anomaly/team-tensorflow-5seeds-summary.zip');
   });
-  await check('Cursor on heading, description, navigation, skill and project', async () => {
+  await check('Cursor on heading, description, navigation and project', async () => {
     await page.mouse.move(700, 180); await visible();
-    for (const target of ['h1', '.hero-description', '#nav a', '.skill-card', '.project-card']) {
+    for (const target of ['h1', '.hero-description', '#nav a', '.project-card']) {
       await page.locator(target).first().hover(); await visible(); await page.waitForTimeout(180);
     }
-  });
-  await check('Border glow and no hover size shift', async () => {
-    const tile = page.locator('.skill-card').first(); await tile.scrollIntoViewIfNeeded();
-    const before = await tile.boundingBox(); await tile.hover(); await page.waitForTimeout(300);
-    const after = await tile.boundingBox(); assert(Math.abs(after.width - before.width) < .1);
-    assert(Math.abs(after.height - before.height) < .1);
-    assert((await tile.evaluate(e => getComputedStyle(e).boxShadow)).includes('50, 230, 255'));
   });
   await check('Project filters and data', async () => {
     for (const {key} of [...filters.filter(f=>f.key!=='all'),filters.find(f=>f.key==='all')]) {

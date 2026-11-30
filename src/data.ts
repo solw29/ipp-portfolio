@@ -30,7 +30,7 @@ export interface Project {
   links?: {label: string; url: string}[];
 }
 export const experience: Project = {
-  slug:'scopion', category:'WEB DEVELOPMENT', filters:['web'],
+  slug:'scopion', category:'WEB APPLICATION · AI', filters:['web'],
   title:'SCOPION', subtitle:'유류 영수증을 AI로 인식하고 규칙·통계로 검증하는 탄소배출(Scope 1·2) 자료 관리 서비스',
   period:'2026.07 — 2026.11', team:'5인 팀 · AI상상그라운드 상상챌린지',
   status:'최종 MVP · 팀 평가 정리', ongoing:false,
@@ -212,9 +212,9 @@ export const allProjects = [teamsync, planner, experience, projects[0], projects
 export interface Skill { name: string; }
 // Exact Notion inventory supplied by the user; no project proficiency is implied.
 export const skillGroups: {title:string; subtitle:string; skills:Skill[]}[] = [
-  {title:'Languages',subtitle:'',skills:[{name:'Python'},{name:'C'},{name:'Java'},{name:'TypeScript'}]},
-  {title:'Web',subtitle:'',skills:[{name:'JSP'},{name:'Vite'},{name:'Tailwind CSS'}]},
-  {title:'DB',subtitle:'',skills:[{name:'Oracle'},{name:'MySQL'}]},
-  {title:'AI & Data',subtitle:'',skills:[{name:'TensorFlow'},{name:'Hugging Face Transformers'}]},
-  {title:'Development Tools',subtitle:'',skills:[{name:'Linux'},{name:'Git'},{name:'GitHub'}]},
+  {title:'Languages',subtitle:'',skills:[{name:'Python'},{name:'TypeScript'},{name:'JavaScript'}]},
+  {title:'Web',subtitle:'',skills:[{name:'React'},{name:'Node.js'},{name:'Vite'},{name:'Tailwind CSS'}]},
+  {title:'DB',subtitle:'',skills:[{name:'PostgreSQL'},{name:'SQLite'}]},
+  {title:'AI & Data',subtitle:'',skills:[{name:'OpenAI API'},{name:'Claude Sonnet API'},{name:'Hugging Face Transformers'},{name:'TensorFlow'},{name:'scikit-learn'},{name:'XGBoost'}]},
+  {title:'Development Tools',subtitle:'',skills:[{name:'Git'},{name:'GitHub'},{name:'GitHub Actions'},{name:'pytest'},{name:'Vercel'}]},
 ];

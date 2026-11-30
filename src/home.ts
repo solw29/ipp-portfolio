@@ -1,13 +1,12 @@
 import {projectPreviews} from './project-previews';
-import {profile, contentSettings, allProjects, projectFilters, skillGroups, type Project, type Skill} from './data';
-import {skillIcon} from './skill-icons';
+import {profile, contentSettings, allProjects, projectFilters, skillGroups, type Project} from './data';
 import {escapeHtml as e, tags, badge, arrow, contact} from './ui';
 
 function thumbnail(p:Project,base:string) {
  if(p.slug==='teamsync-ai')return `<img class="dashboard-thumb" src="${base}media/teamsync-dashboard.png" width="1440" height="1681" alt="TeamSync React 대시보드: 익명화된 PR 평가 목록" loading="lazy"><span class="media-label">REACT DASHBOARD · LOCAL CAPTURE</span>`;
  if(p.slug==='adhd-planner')return `<div class="project-text-visual planner-visual"><strong>Let's Go<span>자연어에서 실행 가능한 계획으로</span></strong><div class="planner-flow"><span>입력</span><i aria-hidden="true">→</i><span>검수</span><i aria-hidden="true">→</i><span>저장</span></div></div><span class="media-label">FLOW SUMMARY</span>`;
  if(p.slug==='scopion')return `<img src="${base}media/scopion-final-presentation-preview.png" width="1152" height="648" alt="SCOPION 최종 발표자료 표지: 유류 영수증 중심 Scope 1·2 활동자료 관리 MVP" loading="lazy"><span class="media-label">FINAL MVP · PRESENTATION <span aria-hidden="true">↗</span></span>`;
- if(p.slug==='anomaly-detection')return `<img src="${base}results/anomaly/auprc-overlap-5seeds.png" width="1440" height="876" alt="팀 TensorFlow 5개 seed의 중첩률 0·50·100%별 Pair-control과 Proposed AUPRC 비교. 중첩률 50%에서 0.4168에서 0.4637로 증가했습니다." loading="lazy"><span class="media-label">TEAM TENSORFLOW EXPERIMENT · 5 SEEDS</span>`;
+ if(p.slug==='anomaly-detection')return `<img src="${base}results/anomaly/auprc-overlap-5seeds.png" width="1440" height="876" alt="팀 TensorFlow 5개 seed의 중첩률 0·50·100%별 Pair-control과 Proposed AUPRC 비교. 중첩률 50%에서 0.4168에서 0.4637로 증가했습니다." loading="lazy"><span class="media-label">FINAL EXPERIMENT · 5 SEEDS</span>`;
  if(p.slug==='shopping-qa')return `<img class="poster-thumb" src="${base}media/capstone-poster.png" width="849" height="1200" alt="ACK 2026 신뢰성 인지 RAG 발표 포스터" loading="lazy"><span class="media-label">ACK 2026 · RESEARCH POSTER</span>`;
  if(p.slug==='housing-price')return `<img class="housing-report-thumb" src="${base}media/housing-city-comparison.png" width="1424" height="908" alt="팀 보고서에서 발췌한 도시별 예측 성능 비교 그래프. 전체 그림은 상세 페이지에서 확인할 수 있습니다." loading="lazy"><span class="media-label">TEAM REPORT / CITY COMPARISON <span aria-hidden="true">↗</span></span>`;
  return `<div class="project-text-visual"><small>PROJECT OVERVIEW</small><strong>${e(p.title)}</strong><p>${e(p.category)}</p></div>`;
@@ -23,15 +22,8 @@ function hero() {
 function about() {
  return `<section id="about" class="section about container"><div class="about-title"><span class="eyebrow">01 / ABOUT ME</span><h2>문제를 이해하고,<br><span class="cyan">기능으로 구현합니다.</span></h2><p class="section-aside"><span aria-hidden="true">[</span> WEB SERVICES / AI AUTOMATION / DATA <span aria-hidden="true">]</span></p></div><div class="about-body"><p class="about-lead">웹 서비스와 AI 자동화 도구를 직접 만들고, 데이터·AI 모델 실험으로 결과를 검증해 왔습니다.</p><p>필요한 기능이 생기면 화면, API, 데이터 저장까지 이어서 구현하며 배웁니다. 직접 써 보며 불편한 점을 찾아 고치는 것도 좋아합니다.</p><p>팀 프로젝트에서는 맡은 범위를 끝까지 구현하고, 결과와 한계를 팀과 함께 정리합니다.</p><div class="about-facts"><div><span class="eyebrow">FOCUS</span><span>Web Services · API & DB · AI Automation</span></div><div><span class="eyebrow">CERTIFICATES</span><span>SQLD <small>2026.06</small> · ADsP <small>2025.09</small></span></div></div></div><section class="how-i-work" aria-labelledby="how-i-work-title"><h3 id="how-i-work-title">How I Work<span class="cyan">.</span></h3><div class="work-principles"><article><h4>직접 만들어 봅니다.</h4><p>요구사항을 단계로 나눠 화면·API·데이터 처리까지 직접 구현합니다.</p></article><article><h4>수치로 확인합니다.</h4><p>결과는 평가 지표로 확인하고, 반복 실험과 별도 평가로 한계까지 기록합니다.</p></article><article><h4>역할을 나눠 맞춥니다.</h4><p>팀에서는 맡은 범위를 정해 구현하고, 필요하면 평가 기준을 세우는 역할도 맡습니다.</p></article></div></section></section>`;
 }
-function skillCard(skill:Skill) {
- return `<li class="skill-card"><span class="skill-icon" aria-hidden="true">${skillIcon(skill.name)}</span><span class="skill-name">${e(skill.name==='Oracle'?'Oracle Database':skill.name)}</span></li>`;
-}
 function skills() {
- const category=(index:number)=>{
-  const g=skillGroups[index];
-  return `<section class="tech-category" aria-labelledby="tech-group-${index}"><div class="tech-category-heading"><h3 id="tech-group-${index}">${e(g.title)}</h3>${g.subtitle?`<p>${e(g.subtitle)}</p>`:''}</div><ul class="skill-grid">${g.skills.map(skillCard).join('')}</ul></section>`;
- };
- return `<section id="skills" class="section skills container"><div class="section-heading"><div><span class="eyebrow">02 / TECH STACK</span><h2>Tools &<br><span class="text-outline">Technologies.</span></h2></div><p>수업·프로젝트에서 사용한 기술입니다.</p></div><div class="tech-categories notion-tech-grid"><div class="tech-column">${category(0)}</div><div class="tech-column">${category(1)}</div><div class="tech-column">${category(2)}</div><div class="tech-column">${category(3)}${category(4)}</div></div></section>`;
+ return `<section id="skills" class="section skills container"><div class="section-heading"><div><span class="eyebrow">02 / TECH STACK</span><h2>Tools &<br><span class="text-outline">Technologies.</span></h2></div><p>프로젝트에서 자주 사용한 핵심 기술입니다.</p></div><div class="stack-list">${skillGroups.map((g,i)=>`<section class="stack-row" aria-labelledby="stack-${i}"><h3 id="stack-${i}">${e(g.title)}</h3>${tags(g.skills.map(s=>s.name))}</section>`).join('')}</div></section>`;
 }
 function projectGallery(base:string) {
  const order=allProjects;
@@ -39,13 +31,13 @@ function projectGallery(base:string) {
 }
 function timeline(base:string) {
  const items=[
- {date:'2026.11.02 — Present',kind:'PERSONAL PROJECT / RECORD',title:'TeamSync AI · PR 분석 자동화',body:'11월 2일 설계를 시작으로 PR 자동화 파이프라인과 React 대시보드를 구현하고, 11월 12일 테스트 PR 12건으로 평가했습니다. 생성 테스트의 오탐 개선을 진행 중입니다.',href:`${base}projects/teamsync-ai/`,ongoing:true},
+ {date:'2026.11.02 — Present',kind:'PERSONAL PROJECT',title:'TeamSync AI · PR 분석 자동화',body:'11월 2일 설계를 시작으로 PR 자동화 파이프라인과 React 대시보드를 구현하고, 11월 12일 테스트 PR 12건으로 평가했습니다. 생성 테스트의 오탐 개선을 진행 중입니다.',href:`${base}projects/teamsync-ai/`,ongoing:true},
  {date:'2026.11.06',kind:'PRESENTATION',title:'ACK 2026 포스터 발표',body:'신뢰성 인지 RAG 연구를 투고하고 포스터로 발표했습니다. 근거 상태 분류와 비교 실험을 담당했고, 발표 이후 데이터 확대와 분류기 고도화를 진행 중입니다.',href:`${base}projects/shopping-qa/`,ongoing:false},
- {date:'2026.09 — 2026.11',kind:'RESEARCH / FINAL EVALUATION',title:'제조 시계열 결측 복원과 이상 탐지',body:'4인 팀장으로 연구 가설과 평가 기준을 설계했습니다. 예비실험으로 흐름을 검증한 뒤, 팀의 TensorFlow 구현을 5개 seed로 최종 평가했습니다.',href:`${base}projects/anomaly-detection/`,ongoing:false},
- {date:'2026.07 — 2026.11',kind:'TEAM PROJECT / MVP',title:'AI상상그라운드 · SCOPION',body:'5인 팀에서 웹 화면과 외부 API 연동을 담당했습니다. 최종 범위는 유류 영수증 중심 MVP이고, 평가 결과와 제한 조건은 상세 페이지에 정리했습니다.',href:`${base}projects/scopion/`,ongoing:false},
- {date:'2026.08 — 2026.09',kind:'PERSONAL PROJECT / BOOTCAMP MVP',title:"ADHD Planner · Let's Go",body:'PoCaT 2기 부트캠프에서 첫 MVP를 만들고(9/19 Vercel 배포) 이후 개인적으로 개선했습니다. Node.js API, 사용자 프로필 저장, 동시 수정 충돌 처리를 구현했습니다.',href:`${base}projects/adhd-planner/`,ongoing:true},
+ {date:'2026.09 — 2026.11',kind:'TEAM RESEARCH',title:'제조 시계열 결측 복원과 이상 탐지',body:'4인 팀장으로 연구 가설과 평가 기준을 설계했습니다. 예비실험으로 흐름을 검증한 뒤, 팀의 TensorFlow 구현을 5개 seed로 최종 평가했습니다.',href:`${base}projects/anomaly-detection/`,ongoing:false},
+ {date:'2026.07 — 2026.11',kind:'TEAM PROJECT',title:'AI상상그라운드 · SCOPION',body:'5인 팀에서 웹 화면과 외부 API 연동을 담당했습니다. 최종 범위는 유류 영수증 중심 MVP이고, 평가 결과와 제한 조건은 상세 페이지에 정리했습니다.',href:`${base}projects/scopion/`,ongoing:false},
+ {date:'2026.08 — 2026.09',kind:'PERSONAL PROJECT',title:"ADHD Planner · Let's Go",body:'PoCaT 2기 부트캠프에서 첫 MVP를 만들고(9/19 Vercel 배포) 이후 개인적으로 개선했습니다. Node.js API, 사용자 프로필 저장, 동시 수정 충돌 처리를 구현했습니다.',href:`${base}projects/adhd-planner/`,ongoing:true},
  {date:'2026.03 — 06',kind:'TEAM PROJECT',title:'다세대주택 가격예측',body:'RNN·GRU 비교 모델과 단일 모델 벤치마크를 구현하고, 구조도·결과 시각화와 논문 초안을 작성했습니다. 수업 조별 평가 2위.',href:`${base}projects/housing-price/`,ongoing:false},
- {date:'2026.04 — 05',kind:'STUDY / TEAM LEAD',title:'함께 이해하는 SQL 학습',body:'5인 SQLD 스터디를 운영했습니다. 소단원을 나눠 맡아 발표하고 질의응답과 오답 풀이까지 함께 하는 방식으로 진행해, 참여자 전원이 자격증을 취득했습니다.',ongoing:false},
+ {date:'2026.04 — 05',kind:'STUDY',title:'함께 이해하는 SQL 학습',body:'5인 SQLD 스터디를 운영했습니다. 소단원을 나눠 맡아 발표하고 질의응답과 오답 풀이까지 함께 하는 방식으로 진행해, 참여자 전원이 자격증을 취득했습니다.',ongoing:false},
  ];
  return `<section id="timeline" class="section timeline-section container"><span id="experience" class="anchor-alias" aria-hidden="true"></span><div class="section-heading"><div><span class="eyebrow">04 / TIMELINE</span><h2>Development Journey<span class="cyan">.</span></h2></div><p>프로젝트 구현, 연구 발표, 협업 경험을<br>시간순으로 정리했습니다.</p></div><ol class="timeline">${items.map(item=>`<li class="timeline-item ${item.ongoing?'is-ongoing':''}"><div class="timeline-date">${item.date}</div><div class="timeline-content"><span class="eyebrow">${item.kind}</span><h3>${item.href?`<a href="${item.href}">${item.title} ${arrow}</a>`:item.title}</h3><p>${item.body}</p></div></li>`).join('')}</ol></section>`;
 }

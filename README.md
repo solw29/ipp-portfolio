@@ -117,7 +117,6 @@ src/
   render.ts               문서·메타데이터·페이지 조합
   main.ts                 메뉴·필터·스크롤·테마 인터랙션
   cursor.ts               마우스 상태·트레일·리플
-  skill-icons.ts, icons/  로컬 기술 아이콘과 출처 라이선스
   style.css               Graphite Cyan 스타일과 반응형 화면
 scripts/
   generate.mjs            빌드용 정적 HTML 생성
