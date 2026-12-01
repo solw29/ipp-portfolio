@@ -97,7 +97,7 @@ export const projects: Project[] = [
     filters: ["ai", "data"],
     title: "제조 시계열 결측 복원과 이상 탐지",
     subtitle: "BRITS 기반 이상 신호 보존과 TEP 벤치마크 검증",
-    period: "2026.09 — 2026.11",
+    period: "2026.09.01 — 2026.12.01",
     team: "4인 팀 · 딥러닝 수업",
     status: "5개 seed 최종 평가 완료",
     ongoing: false,
@@ -137,7 +137,7 @@ export const projects: Project[] = [
 export const teamsync: Project = {
   slug:'teamsync-ai', category:'AI AUTOMATION · DEVTOOLS', filters:['ai','web','automation'],
   title:'TeamSync AI', subtitle:'PR 분석 자동화와 읽기 전용 리뷰 대시보드',
-  period:'2026.11 — Present', team:'개인 프로젝트',
+  period:'2026.11.02 — Present', team:'개인 프로젝트',
   status:'주요 자동화·평가 구현 완료 · 추가 개선 진행', ongoing:true,
   summary:'GitHub PR의 코드 검사와 LLM 리뷰·테스트 생성을 자동화하고, 결과를 React 대시보드로 조회하는 개발팀 지원 도구입니다.',
   role:'전체 설계 · Python 자동화 파이프라인 · React 대시보드 구현',
@@ -178,7 +178,7 @@ export const teamsync: Project = {
 export const planner: Project = {
   slug:'adhd-planner', category:'WEB APPLICATION · BACKEND', filters:['web','ai'],
   title:"ADHD Planner · Let's Go", subtitle:'자연어 일정 추출과 사용자별 계획 관리',
-  period:'2026.08.22 — 2026.09.26 · 이후 개선', team:'개인 프로젝트 · PoCaT 2기 부트캠프',
+  period:'2026.08.22 — 2026.09.26', team:'개인 프로젝트 · PoCaT 2기 부트캠프',
   status:'주요 기능 구현 · Vercel 배포', ongoing:true,
   summary:'자연어 입력을 AI로 일정으로 변환하고 사용자별 계획을 저장·관리하는 웹서비스입니다.',
   role:'웹 UI · Node.js API · DB 및 로그인·세션 기능 구현',
@@ -201,7 +201,6 @@ export const planner: Project = {
   ],
   results:[
     '여러 탭에서 같은 데이터를 수정하면 revision 불일치를 HTTP 409로 감지하고, 최신 데이터를 확인한 뒤 다시 저장하도록 안내합니다.',
-    '2026.09.19 Vercel 배포',
   ],
   limits:[
     '로그인은 닉네임 방식이며, 강한 본인 인증은 다음 개선 과제입니다.',

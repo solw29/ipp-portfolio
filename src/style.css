@@ -210,3 +210,6 @@ html[data-theme=light] .syntax-value{color:#246876}
 .detail-body .flow li:before{margin:0;padding-top:8px;font:11px/2 var(--mono);color:var(--accent-primary);flex-shrink:0;display:block}
 .detail-body .limitations{padding:0 0 50px;border:0;border-bottom:1px solid var(--border-default);background:none;border-radius:0}
 @media(max-width:760px){.detail-body .flow li,.pipeline-layout .flow li{gap:16px;font-size:14px;padding:16px 0}.detail-body .limitations{padding:0 0 35px}}
+.preview-meta>div:last-child dd{color:inherit}
+.preview-panel li.is-limit{list-style:none;margin-left:-18px;padding-top:12px;border-top:1px solid var(--border-default);color:var(--text-secondary)}
+.preview-panel li.is-limit b{font:11px/1.8 var(--mono);letter-spacing:.06em;color:var(--accent-primary);margin-right:8px;font-weight:400}
