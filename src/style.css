@@ -199,9 +199,10 @@ html[data-theme=light] .syntax-value{color:#246876}
 .project-card>.project-card-body{flex:1;display:flex;flex-direction:column}
 .project-card-body>.card-summary{min-height:calc(1.9em*2)}
 .project-card-body>.card-bottom{margin-top:auto;padding-top:20px}
-.project-card-body{position:relative;padding-bottom:56px}
-.project-card-body>.repository-note{position:absolute;left:0;right:0;padding-inline:inherit;bottom:22px;margin:0}
-.project-card-body>.card-actions{margin-top:0}
+.project-card>.project-card-body{padding-bottom:18px}
+.project-card-body>.card-summary{display:block;overflow:visible;-webkit-line-clamp:none}
+.card-actions .repository-note{margin:0 0 0 auto}
+.project-card-body>.card-actions{margin-top:0;padding-top:18px}
 @media print{.project-card,.project-card>.project-card-body{display:block}}
 /* detail pages: numbered lists (02 contribution, 03 flow, 05 limits) share one row style; no boxed variants */
 .detail-body .flow,.detail-body .experiment-flow,.pipeline-layout .experiment-flow{display:block;margin-top:0}
